@@ -97,6 +97,75 @@ export interface ParFrase {
   fala: string;
 }
 
+
+/** Item de um explorador (parte do carro, via da cidade): termo americano, variante britânica e tradução. */
+export interface ItemVisual {
+  id: string;
+  /** Vista do desenho em que o item aparece (quando há mais de uma). */
+  vista?: string;
+  us: string;
+  uk?: string | null;
+  pt: string;
+  definicao: string;
+  exemplo: string;
+}
+
+export interface RotulosVisual {
+  /** Etiqueta da vista, por vista: `{ exterior: "Exterior Part" }`. */
+  vistaItem?: Record<string, string>;
+  us: string;
+  uk: string;
+  definicao: string;
+  contexto: string;
+  normal: string;
+  devagar: string;
+}
+
+export interface PlacaTransito {
+  id: string;
+  us: string;
+  uk?: string | null;
+  pt: string;
+  categoria: string;
+  definicao: string;
+  acao: string;
+  svg: string;
+}
+
+export interface QuestaoReacao {
+  placa: string;
+  situacao: string;
+  opcoes: string[];
+  correta: number;
+  explicacao: string;
+}
+
+export interface Veiculo {
+  id: string;
+  us: string;
+  uk?: string | null;
+  pt: string;
+  categoria: string;
+  rotuloCategoria: string;
+  podcast: boolean;
+  definicao: string;
+  exemplo: string;
+  svg: string;
+}
+
+export interface CenarioEstrada {
+  titulo: string;
+  frase: string;
+  pergunta: string;
+  opcoes: string[];
+  correta: number;
+  retornoEn: string;
+  retornoPt: string;
+  exemplo: string;
+  /** Desenho da cena nos três estados: antes de escolher, escolha segura e escolha arriscada. */
+  cena: { neutro: string; seguro: string; arriscado: string };
+}
+
 export type BlocoAula =
   | { tipo: "heroi"; etiqueta: string; titulo: string; texto: string; objetivosTitulo: string; objetivos: string[] }
   | { tipo: "cabecalho"; etiqueta: string; titulo: string; texto?: TextoAula; traducao?: boolean }
@@ -186,6 +255,105 @@ export type BlocoAula =
       rotuloSelecao: string;
       mensagens: MensagensConferencia;
       rotulos?: RotulosConferencia;
+    }
+  | { tipo: "video-youtube"; id: string; titulo: string; fonte?: string }
+  | {
+      tipo: "transcricao";
+      player: { etiqueta: string; titulo: string; texto: string; rotuloTocar: string; rotuloParar: string; rotuloFalando: string; rotuloInicio: string; roteiro: FalaDialogoSimulado[] };
+      titulo: string;
+      dica: string;
+      falas: { quem: string; texto: TextoAula }[];
+      /** Foto mostrada depois da fala de índice `depoisDaFala`. */
+      imagens: { depoisDaFala: number; src: string; alt: string; legenda: string; fonte?: { texto: string; url: string } }[];
+    }
+  | {
+      tipo: "variacao-uk-us";
+      itens: { pt: string; uk: ItemFalado; us: ItemFalado }[];
+      rotuloUk: string;
+      rotuloUs: string;
+      rotuloOuvir: string;
+    }
+  | {
+      tipo: "explorador-visual";
+      cabecalho: { etiqueta: string; titulo: string; texto: string };
+      /** Desenhos em SVG; as áreas clicáveis são os elementos com `id` igual ao do item. */
+      vistas: { id: string; rotulo: string; svg: string; rotuloSvg: string }[];
+      itens: ItemVisual[];
+      rotulos: RotulosVisual;
+    }
+  | {
+      tipo: "placas-transito";
+      cabecalho: { etiqueta: string; titulo: string; texto: string };
+      placas: PlacaTransito[];
+      teste: QuestaoReacao[];
+      rotulos: {
+        modoExplorar: string;
+        modoTeste: string;
+        us: string;
+        uk: string;
+        definicao: string;
+        acao: string;
+        normal: string;
+        devagar: string;
+        questaoDe: string;
+        pontos: string;
+        situacao: string;
+        fimTitulo: string;
+        fimPontos: string;
+        fimTexto: string;
+        recomecar: string;
+      };
+    }
+  | {
+      tipo: "veiculos-estrada";
+      cabecalho: { etiqueta: string; titulo: string; texto: string };
+      veiculos: Veiculo[];
+      filtros: { id: string; rotulo: string }[];
+      cenarios: CenarioEstrada[];
+      rotulos: {
+        modoGaragem: string;
+        modoCenarios: string;
+        us: string;
+        uk: string;
+        definicao: string;
+        contexto: string;
+        podcast: string;
+        normal: string;
+        devagar: string;
+        cenaDe: string;
+        anterior: string;
+        proxima: string;
+        expressao: string;
+        seguro: string;
+        arriscado: string;
+      };
+    }
+  | {
+      tipo: "escrita-criterios";
+      cabecalho: { etiqueta: string; titulo: string };
+      instrucao: string;
+      perguntas: string[];
+      placeholder: string;
+      minimoPalavras: number;
+      /** Termos que a correção procura (inclui plural e variações). */
+      vocabulario: string[];
+      /** Palavras-alvo mostradas ao aluno. */
+      exibir: string[];
+      minimoTermos: number;
+      conectores: string[];
+      modelo: { rotulo: string; texto: string; fala: string; rotuloOuvir: string };
+      rotulos: {
+        criterio1: string;
+        criterio2: string;
+        criterio3: string;
+        criterio4: string;
+        palavrasAlvo: string;
+        pendente: string;
+        concluido: string;
+        botao: string;
+        trava: string;
+        liberado: string;
+      };
     }
   | {
       tipo: "casos-escrita";

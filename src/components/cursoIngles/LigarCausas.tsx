@@ -37,7 +37,7 @@ export function LigarCausas({ bloco }: { bloco: BlocoDoTipo<"ligar-causas"> }) {
               <select
                 className={estilos.selecao}
                 value={valores[i]}
-                aria-label={`Select ache number for statement ${i + 1}`}
+                aria-label={`Select number for statement ${i + 1}`}
                 onChange={(e) => definirValores((antes) => antes.map((v, k) => (k === i ? e.target.value : v)))}
               >
                 <option value="">#</option>
