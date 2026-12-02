@@ -203,7 +203,13 @@ export type QuestaoEscrita = {
       enunciado: string;
     }
   | { tipo: "texto"; enunciado: string; linhas?: number; placeholder?: string }
-  | { tipo: "escolha"; enunciado: string; opcoes: string[] }
+  | {
+      tipo: "escolha";
+      enunciado: string;
+      opcoes: string[];
+      /** «Marcar tudo o que for aplicável»: o aluno marca várias e a resposta é a lista dos índices, em texto. */
+      varias?: boolean;
+    }
 );
 
 export interface TarefaEscrita {
@@ -231,6 +237,16 @@ export interface ProvaEscrita extends RegrasProva {
 /** Lacunas de um enunciado: a regra é uma só para o aluno, o professor e o servidor. */
 export const LACUNA = /_{3,}/g;
 export const contarLacunas = (enunciado: string) => enunciado.match(LACUNA)?.length ?? 0;
+
+/** Resposta de uma escolha múltipla (`varias`): lista de índices em texto («[0,2]»). */
+export function lerEscolhas(valor: unknown): number[] {
+  try {
+    const lista = typeof valor === "string" ? JSON.parse(valor) : [];
+    return Array.isArray(lista) ? lista.filter((n): n is number => Number.isInteger(n)).sort((a, b) => a - b) : [];
+  } catch {
+    return [];
+  }
+}
 
 export const todasAsQuestoesEscrita = (prova: ProvaEscrita) => prova.tarefas.flatMap((t) => t.questoes);
 

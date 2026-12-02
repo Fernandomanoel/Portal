@@ -1,13 +1,13 @@
 import { Fragment } from "react";
 
-import { LACUNA, contarLacunas, type ProvaEscrita, type QuestaoEscrita } from "@/types/quiz";
+import { LACUNA, contarLacunas, lerEscolhas, type ProvaEscrita, type QuestaoEscrita } from "@/types/quiz";
 import estilos from "./QuizEscrita.module.css";
 
 export type RespostaEscrita = string | number | null;
 
 /** Resposta em branco de cada questão: as lacunas viajam como uma lista em texto, a escolha como índice. */
 export function respostaVaziaEscrita(questao: QuestaoEscrita): RespostaEscrita {
-  if (questao.tipo === "escolha") return null;
+  if (questao.tipo === "escolha") return questao.varias ? "[]" : null;
   if (questao.tipo === "lacunas") return JSON.stringify(Array.from({ length: contarLacunas(questao.enunciado) }, () => ""));
   return "";
 }
@@ -22,9 +22,18 @@ export function lerLacunas(valor: RespostaEscrita, total: number): string[] {
 }
 
 export function estaRespondida(questao: QuestaoEscrita, valor: RespostaEscrita) {
-  if (questao.tipo === "escolha") return valor !== null;
+  if (questao.tipo === "escolha") return questao.varias ? lerEscolhas(valor).length > 0 : valor !== null;
   if (questao.tipo === "texto") return typeof valor === "string" && valor.trim().length > 0;
   return lerLacunas(valor, contarLacunas(questao.enunciado)).some((parte) => parte.trim().length > 0);
+}
+
+/** `**assim**` vira negrito: o enunciado original destaca partes da frase. */
+export function Negrito({ texto }: { texto: string }) {
+  return (
+    <>
+      {texto.split(/\*\*(.+?)\*\*/g).map((parte, i) => (i % 2 ? <strong key={i}>{parte}</strong> : parte))}
+    </>
+  );
 }
 
 interface Props {
@@ -107,7 +116,7 @@ export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
                       <Lacunas id={id} enunciado={questao.enunciado} valor={respostas[i]} aoMudar={(v) => aoResponder(i, v)} />
                     ) : (
                       <label className={estilos.frase} htmlFor={id}>
-                        {questao.enunciado}
+                        <Negrito texto={questao.enunciado} />
                       </label>
                     )}
                     {questao.complemento && <p className={estilos.complemento}>{questao.complemento}</p>}
@@ -125,13 +134,23 @@ export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
                     )}
 
                     {questao.tipo === "escolha" && (
-                      <div className={estilos.opcoes} role="radiogroup" aria-label={questao.enunciado}>
-                        {questao.opcoes.map((opcao, o) => (
-                          <label key={o} className={estilos.opcao} data-marcada={respostas[i] === o ? "sim" : "nao"}>
-                            <input type="radio" className={estilos.radio} name={id} checked={respostas[i] === o} onChange={() => aoResponder(i, o)} />
-                            <span>{opcao}</span>
-                          </label>
-                        ))}
+                      <div className={estilos.opcoes} role={questao.varias ? "group" : "radiogroup"} aria-label={questao.enunciado || "Opções"}>
+                        {questao.opcoes.map((opcao, o) => {
+                          const marcadas = lerEscolhas(respostas[i]);
+                          const marcada = questao.varias ? marcadas.includes(o) : respostas[i] === o;
+                          return (
+                            <label key={o} className={estilos.opcao} data-marcada={marcada ? "sim" : "nao"}>
+                              <input
+                                type={questao.varias ? "checkbox" : "radio"}
+                                className={estilos.radio}
+                                name={id}
+                                checked={marcada}
+                                onChange={() => aoResponder(i, questao.varias ? JSON.stringify(marcada ? marcadas.filter((n) => n !== o) : [...marcadas, o].sort((a, b) => a - b)) : o)}
+                              />
+                              <span>{opcao}</span>
+                            </label>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

@@ -1,6 +1,6 @@
 import { conferirItem } from "../src/lib/correcaoProva.js";
 import { respostaAceita, verificarCodigo } from "../src/lib/correcaoTexto.js";
-import { contarLacunas, todasAsQuestoesEscrita, type CampoProva, type EntradaCampo, type ProvaAutocorrigida, type ProvaInterativa, type ProvaParaAluno } from "../src/types/quiz.js";
+import { contarLacunas, lerEscolhas, todasAsQuestoesEscrita, type CampoProva, type EntradaCampo, type ProvaAutocorrigida, type ProvaInterativa, type ProvaParaAluno } from "../src/types/quiz.js";
 import { REGISTRO_PROVAS } from "./provas.gerado.js";
 
 export async function acharProva(id: string): Promise<ProvaInterativa | null> {
@@ -60,6 +60,7 @@ export function validarRespostas(prova: ProvaInterativa, respostas: unknown): { 
       ok: true,
       respostas: respostas.map((r, i) => {
         const q = questoes[i];
+        if (q.tipo === "escolha" && q.varias) return JSON.stringify(lerEscolhas(r).filter((n) => n >= 0 && n < q.opcoes.length));
         if (q.tipo === "escolha") return Number.isInteger(r) && (r as number) >= 0 && (r as number) < q.opcoes.length ? (r as number) : null;
         if (q.tipo === "texto") return typeof r === "string" ? r.slice(0, 8_000) : "";
         let partes: unknown = [];

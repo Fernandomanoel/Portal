@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 
-import { lerLacunas } from "@/components/quiz/QuizEscrita";
-import { LACUNA, contarLacunas, type ProvaEscrita } from "@/types/quiz";
+import { Negrito, lerLacunas } from "@/components/quiz/QuizEscrita";
+import { LACUNA, contarLacunas, lerEscolhas, type ProvaEscrita } from "@/types/quiz";
 import estilos from "./RespostasEscrita.module.css";
 
 /** As respostas de uma prova escrita como o professor corrige: enunciado, o que o aluno escreveu e quanto a questão vale. */
@@ -38,10 +38,22 @@ export function RespostasEscrita({ prova, respostas }: { prova: ProvaEscrita; re
                       </p>
                     ) : (
                       <>
-                        <p className={estilos.frase}>{questao.enunciado}</p>
-                        <p className={questao.tipo === "escolha" ? (resposta === null ? estilos.vazia : estilos.escolha) : String(resposta ?? "").trim() ? estilos.texto : estilos.vazia}>
-                          {questao.tipo === "escolha" ? (typeof resposta === "number" ? questao.opcoes[resposta] : "sem resposta") : String(resposta ?? "").trim() || "sem resposta"}
+                        <p className={estilos.frase}>
+                          <Negrito texto={questao.enunciado} />
                         </p>
+                        {(() => {
+                          const texto =
+                            questao.tipo === "escolha"
+                              ? questao.varias
+                                ? lerEscolhas(resposta)
+                                    .map((n) => questao.opcoes[n])
+                                    .join("  ·  ")
+                                : typeof resposta === "number"
+                                  ? questao.opcoes[resposta]
+                                  : ""
+                              : String(resposta ?? "").trim();
+                          return <p className={texto ? (questao.tipo === "escolha" ? estilos.escolha : estilos.texto) : estilos.vazia}>{texto || "sem resposta"}</p>;
+                        })()}
                       </>
                     )}
                     {questao.complemento && <p className={estilos.complemento}>{questao.complemento}</p>}
