@@ -252,6 +252,7 @@ com `message` pronta para mostrar na tela.
 | `GET\|POST /limpeza` | agendador ou professor | Apaga o que passou de 3 dias. |
 | `GET /fagas` · `POST /fagas` | professor (`faga`) | FAGAs da unidade · cria uma (a coordenação escolhe a unidade antes). |
 | `POST /turmas/importar` | professor (`faga`) | Importação da planilha da escola: `{turmas, criarFagas}` (até 40 turmas, 400 alunos); cria as turmas e, se pedido, a FAGA em branco de cada aluno. A planilha é lida no navegador; só o resultado conferido chega aqui. |
+| `POST /turmas/atualizar` | professor (`faga`) | Atualiza as turmas da unidade com uma planilha nova: `{turmas, criarFagas, removerAusentes, simular}`. O aluno é reconhecido pelo nome e **mantém a FAGA** (muda de turma, nível e datas); aluno novo entra e ganha FAGA em branco se pedido; turma que não existia é criada. Com `simular: true` só devolve o resumo do que mudaria. Nunca apaga FAGA: quem sai da turma vira avulso. |
 | `GET\|POST\|PUT\|DELETE /turmas…` | professor (`faga`) | Turmas da unidade: lista, cria, lê, grava, apaga e `POST /turmas/<id>/transferir {unidade}`. |
 | `GET\|PUT\|DELETE /fagas/<id>` · `POST /fagas/<id>/transferir` | professor (`faga`) | Lê · grava a FAGA inteira · apaga. FAGA de outra unidade responde 404. |
 | `GET /listas` · `POST /listas` | professor | Listas de acompanhamento: resumo de todas · cria uma (`{ duplicarDe? }` copia outra). |

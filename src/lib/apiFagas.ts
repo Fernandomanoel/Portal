@@ -41,3 +41,23 @@ export const transferirFaga = (id: string, unidade: string) => chamar<Faga>(`${c
 export type TurmaParaImportar = DadosTurmaEnvio;
 export const importarTurmas = (turmas: TurmaParaImportar[], criarFagas: boolean) =>
   chamar<{ turmas: number; fagas: number }>(comUnidade("turmas/importar"), comJson("POST", { turmas, criarFagas }));
+
+export interface ResumoTurmaAtualizada {
+  turma: string;
+  nova: boolean;
+  novos: string[];
+  movidos: string[];
+  atualizados: number;
+  ausentes: string[];
+}
+
+export interface RespostaAtualizacao {
+  resumo: ResumoTurmaAtualizada[];
+  fagasNovas: number;
+  fagasMovidas: number;
+  gravado: boolean;
+}
+
+/** Reorganiza as turmas da unidade pela planilha nova, sem perder as FAGAs. Com `simular` só mostra o que mudaria. */
+export const atualizarTurmas = (turmas: TurmaParaImportar[], opcoes: { criarFagas: boolean; removerAusentes: boolean; simular: boolean }) =>
+  chamar<RespostaAtualizacao>(comUnidade("turmas/atualizar"), comJson("POST", { turmas, ...opcoes }));

@@ -14,6 +14,7 @@ import { caminhoConteudo, comentarioValido, slugValido, validarConteudo } from "
 import { caminhoLista, idListaValido, listarListas, novaLista, validarLista } from "./listas.js";
 import { acharAulaIngles, listarAulasIngles } from "./aulasIngles.js";
 import { conferirItem } from "../src/lib/correcaoProva.js";
+import { planejarAtualizacao } from "./atualizarTurmas.js";
 import { caminhoFaga, idFagaValido, lerFaga, listarFagas, sanearFaga } from "./fagas.js";
 import { caminhoTurma, corpoDeFagaDoAluno, idTurmaValido, lerTurma, listarTurmas, sanearTurma, type DadosTurma } from "./turmas.js";
 import { acharProva, corrigir, semGabarito, tipoDe, valoresDoItem, validarRespostas } from "./provas.js";
@@ -1074,6 +1075,41 @@ async function rotear(requisicao: Request, armazenamento: Armazenamento): Promis
         nFagas += fagas.length;
       }
       return json({ turmas: nTurmas, fagas: nFagas }, 201);
+    }
+
+    // Atualização pela planilha nova: reorganiza as turmas da unidade e mantém as FAGAs dos alunos. `simular` só mostra o que mudaria.
+    if (partes.length === 2 && partes[1] === "atualizar" && metodo === "POST") {
+      const ativa = unidadeAtiva(professor, url);
+      if (ativa === "invalida") return erro(422, "VALIDATION_ERROR", "Unidade desconhecida.");
+      if (ativa === null) return erro(422, "VALIDATION_ERROR", "Escolha a unidade no alto da página antes de atualizar.");
+      const corpo = (await lerCorpoJson(requisicao)) ?? {};
+      const brutas = Array.isArray(corpo.turmas) ? corpo.turmas : [];
+      if (!brutas.length || brutas.length > 40) return erro(422, "VALIDATION_ERROR", "Envie de 1 a 40 turmas por atualização.");
+      const lote: DadosTurma[] = [];
+      for (const bruta of brutas) {
+        const dados = sanearTurma((bruta ?? {}) as Record<string, unknown>);
+        if (typeof dados === "string") return erro(422, "VALIDATION_ERROR", dados);
+        lote.push(dados);
+      }
+      if (lote.reduce((soma, t) => soma + t.alunos.length, 0) > 400) return erro(422, "VALIDATION_ERROR", "A atualização aceita até 400 alunos.");
+      const plano = planejarAtualizacao({
+        turmas: (await listarTurmas(armazenamento)).filter((t) => t.unidade === ativa),
+        fagas: (await listarFagas(armazenamento)).filter((f) => f.unidade === ativa),
+        lote,
+        unidade: ativa,
+        criarFagas: corpo.criarFagas === true,
+        removerAusentes: corpo.removerAusentes === true,
+        agora: new Date().toISOString(),
+        autor: professor.nome,
+        novoId: () => randomUUID(),
+      });
+      if (typeof plano === "string") return erro(422, "VALIDATION_ERROR", plano);
+      const resposta = { resumo: plano.resumo, fagasNovas: plano.fagasNovas.length, fagasMovidas: plano.fagasAlteradas.length };
+      if (corpo.simular === true) return json({ ...resposta, gravado: false });
+      for (const t of plano.turmas) await armazenamento.salvarJson(caminhoTurma(t.id), t);
+      const fagas = [...plano.fagasNovas, ...plano.fagasAlteradas];
+      for (let i = 0; i < fagas.length; i += 10) await Promise.all(fagas.slice(i, i + 10).map((f) => armazenamento.salvarJson(caminhoFaga(f.id), f)));
+      return json({ ...resposta, gravado: true });
     }
 
     const id = partes[1] ?? "";
