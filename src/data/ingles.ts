@@ -100,6 +100,11 @@ export const PROVAS_INGLES: ProvaIngles[] = [
   { tipo: "quiz", rotulo: "Flashback 3 · Written Test", caminho: "Ingles/flashback-3", tamanho: "20 questões", grupo: "Flashback" },
   { tipo: "quiz", rotulo: "Flashback 4 · Written Test", caminho: "Ingles/flashback-4", tamanho: "30 questões", grupo: "Flashback" },
   { tipo: "quiz", rotulo: "Flashback 5 · Written Test", caminho: "Ingles/flashback-5", tamanho: "25 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 6 · Written Test", caminho: "Ingles/flashback-6", tamanho: "15 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 7 · Written Test", caminho: "Ingles/flashback-7", tamanho: "23 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 8 · Written Test", caminho: "Ingles/flashback-8", tamanho: "25 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 9 · Written Test", caminho: "Ingles/flashback-9", tamanho: "21 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 10 · Written Test", caminho: "Ingles/flashback-10", tamanho: "21 questões", grupo: "Flashback" },
 ];
 
 export function acharAtividadeIngles(slug: string): AtividadeIngles | undefined {

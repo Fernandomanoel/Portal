@@ -68,7 +68,6 @@ export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
       {prova.tarefas.map((tarefa, t) => (
         <section key={t} className={estilos.tarefa}>
           <header className={estilos.faixa}>
-            <span className={estilos.numeroTarefa}>{t + 1}</span>
             <h2 className={estilos.tituloTarefa}>{tarefa.titulo}</h2>
           </header>
 
@@ -101,7 +100,7 @@ export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
                   <div className={estilos.corpo}>
                     {questao.pontos !== undefined && (
                       <span className={estilos.pontos}>
-                        {questao.pontos} {questao.pontos === 1 ? "ponto" : "pontos"}
+                        {questao.pontos} {questao.pontos === 1 ? "pt" : "pts"}
                       </span>
                     )}
                     {questao.tipo === "lacunas" ? (
@@ -129,7 +128,7 @@ export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
                       <div className={estilos.opcoes} role="radiogroup" aria-label={questao.enunciado}>
                         {questao.opcoes.map((opcao, o) => (
                           <label key={o} className={estilos.opcao} data-marcada={respostas[i] === o ? "sim" : "nao"}>
-                            <input type="radio" name={id} checked={respostas[i] === o} onChange={() => aoResponder(i, o)} />
+                            <input type="radio" className={estilos.radio} name={id} checked={respostas[i] === o} onChange={() => aoResponder(i, o)} />
                             <span>{opcao}</span>
                           </label>
                         ))}
