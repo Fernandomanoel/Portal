@@ -54,6 +54,7 @@ export function ProfessorFagaPage() {
   const [atualizando, definirAtualizando] = useState(false);
   const [aviso, definirAviso] = useState<string | null>(null);
   const [pedido, definirPedido] = useState<PedidoDialogo | null>(null);
+  const [unidades, definirUnidades] = useState<Unidade[]>([]);
   const { menu, noPonto, noBotao } = useMenuContexto();
 
   const tratar = useCallback(
@@ -80,6 +81,10 @@ export function ProfessorFagaPage() {
   useEffect(() => {
     void carregar();
   }, [carregar]);
+
+  useEffect(() => {
+    listarUnidades().then(definirUnidades).catch(() => definirUnidades([]));
+  }, []);
 
   const visiveis = useMemo(() => {
     const termo = normalizar(busca);
@@ -332,6 +337,78 @@ export function ProfessorFagaPage() {
   const turmasOrdenadas = [...turmasVisiveis].sort((a, b) => ordemDia(a) - ordemDia(b) || a.horario.localeCompare(b.horario) || a.nome.localeCompare(b.nome, "pt-BR"));
   const diasTexto = (t: Turma) => DIAS_DA_SEMANA.filter((d) => t.dias.includes(d.id)).map((d) => d.curto).join(" e ");
 
+  const renderTurmas = (listaT: Turma[]) => (
+    <ul className={estilos.linhas}>
+      {listaT.map((t) => {
+        const daTurma = (fagas ?? []).filter((f) => f.turmaId === t.id);
+        const atividades = daTurma.flatMap((f) => f.faixas.flatMap((x) => x.atividades));
+        const pct = atividades.length ? Math.round((atividades.filter((a) => a.feita).length / atividades.length) * 100) : 0;
+        const itens = itensTurma(t);
+        return (
+          <li key={t.id} className={estilos.linha} onContextMenu={noPonto(itens)}>
+            <button type="button" className={estilos.principal} onClick={() => abrirTurma(t)}>
+              <span className={estilos.nome}>
+                {t.nome}
+                {t.tipo === "speed" && <em className={estilos.selo}>Speed</em>}
+              </span>
+              <span className={estilos.detalhe}>
+                {diasTexto(t) || "Dias não definidos"}
+                {t.horario ? ` · ${t.horario}` : ""}
+              </span>
+              <span className={estilos.numero}>
+                {t.alunos.length} aluno(s)
+                <small>{daTurma.length} com FAGA</small>
+              </span>
+              <span className={estilos.avanco}>
+                <span className={estilos.progresso} aria-hidden="true">
+                  <span style={{ width: `${pct}%` }} />
+                </span>
+                <small>{pct}%</small>
+              </span>
+            </button>
+            <button type="button" className={estilos.mais} aria-label={`Ações da turma ${t.nome}`} aria-haspopup="menu" onClick={noBotao(itens)}>
+              <Icone nome="mais-opcoes" tamanho={18} />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  const renderAvulsas = (listaA: Faga[]) => (
+    <ul className={estilos.linhas}>
+      {listaA.map((f) => {
+        const { feitas, total } = resumo(f);
+        const pct = total ? Math.round((feitas / total) * 100) : 0;
+        const itens = itensAvulsa(f);
+        return (
+          <li key={f.id} className={estilos.linha} onContextMenu={noPonto(itens)}>
+            <button type="button" className={estilos.principal} onClick={() => abrirAvulsa(f)}>
+              <span className={estilos.nome}>{f.aluno}</span>
+              <span className={estilos.detalhe}>{f.livro || "Livro não informado"}</span>
+              <span className={estilos.numero}>
+                {f.faixas.length} aula(s)
+                <small>
+                  {feitas} de {total} atividades
+                </small>
+              </span>
+              <span className={estilos.avanco}>
+                <span className={estilos.progresso} aria-hidden="true">
+                  <span style={{ width: `${pct}%` }} />
+                </span>
+                <small>{pct}%</small>
+              </span>
+            </button>
+            <button type="button" className={estilos.mais} aria-label={`Ações da FAGA de ${f.aluno}`} aria-haspopup="menu" onClick={noBotao(itens)}>
+              <Icone nome="mais-opcoes" tamanho={18} />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  const nomeUnidade = (id: string) => unidades.find((u) => u.id === id)?.nome ?? id;
+  const idsUnidades = [...new Set([...unidades.map((u) => u.id), ...turmasOrdenadas.map((t) => t.unidade), ...avulsas.map((f) => f.unidade)])].filter(Boolean);
+
   return (
     <>
       <CabecalhoPagina titulo="FAGA" texto="Fichas de acompanhamento dos alunos de Inglês." />
@@ -368,6 +445,38 @@ export function ProfessorFagaPage() {
 
       {fagas === null ? (
         <p aria-live="polite">Carregando…</p>
+      ) : unidadeAtual === null ? (
+        <>
+          <p className={estilos.dica}>Todas as unidades: cada unidade fica separada abaixo. Escolha uma unidade no alto da página para criar turmas ou atualizar com planilha.</p>
+          {idsUnidades.map((uid) => {
+            const ts = turmasOrdenadas.filter((t) => t.unidade === uid);
+            const as = avulsas.filter((f) => f.unidade === uid);
+            if (!ts.length && !as.length) return null;
+            return (
+              <details key={uid} className={estilos.unidade} open>
+                <summary>
+                  <strong>{nomeUnidade(uid)}</strong>
+                  <span>
+                    {ts.length} turma(s) · {ts.reduce((n, t) => n + t.alunos.length, 0) + as.length} aluno(s)
+                  </span>
+                </summary>
+                {ts.length > 0 && (
+                  <>
+                    <h3 className={estilos.secaoMenor}>Turmas</h3>
+                    {renderTurmas(ts)}
+                  </>
+                )}
+                {as.length > 0 && (
+                  <>
+                    <h3 className={estilos.secaoMenor}>Alunos sem turma</h3>
+                    {renderAvulsas(as)}
+                  </>
+                )}
+              </details>
+            );
+          })}
+          {turmasOrdenadas.length === 0 && avulsas.length === 0 && <p className={estilos.vazio}>Nada encontrado.</p>}
+        </>
       ) : (
         <>
           <h2 className={estilos.secao}>
@@ -376,41 +485,7 @@ export function ProfessorFagaPage() {
           {turmasOrdenadas.length === 0 ? (
             <p className={estilos.vazio}>{turmas.length ? "Nenhuma turma com esse nome." : "Nenhuma turma ainda. Use «Nova turma» ou «Planilha»."}</p>
           ) : (
-            <ul className={estilos.linhas}>
-              {turmasOrdenadas.map((t) => {
-                const daTurma = fagas.filter((f) => f.turmaId === t.id);
-                const atividades = daTurma.flatMap((f) => f.faixas.flatMap((x) => x.atividades));
-                const pct = atividades.length ? Math.round((atividades.filter((a) => a.feita).length / atividades.length) * 100) : 0;
-                const itens = itensTurma(t);
-                return (
-                  <li key={t.id} className={estilos.linha} onContextMenu={noPonto(itens)}>
-                    <button type="button" className={estilos.principal} onClick={() => abrirTurma(t)}>
-                      <span className={estilos.nome}>
-                        {t.nome}
-                        {t.tipo === "speed" && <em className={estilos.selo}>Speed</em>}
-                      </span>
-                      <span className={estilos.detalhe}>
-                        {diasTexto(t) || "Dias não definidos"}
-                        {t.horario ? ` · ${t.horario}` : ""}
-                      </span>
-                      <span className={estilos.numero}>
-                        {t.alunos.length} aluno(s)
-                        <small>{daTurma.length} com FAGA</small>
-                      </span>
-                      <span className={estilos.avanco}>
-                        <span className={estilos.progresso} aria-hidden="true">
-                          <span style={{ width: `${pct}%` }} />
-                        </span>
-                        <small>{pct}%</small>
-                      </span>
-                    </button>
-                    <button type="button" className={estilos.mais} aria-label={`Ações da turma ${t.nome}`} aria-haspopup="menu" onClick={noBotao(itens)}>
-                      <Icone nome="mais-opcoes" tamanho={18} />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            renderTurmas(turmasOrdenadas)
           )}
 
           <h2 className={estilos.secao}>
@@ -419,36 +494,7 @@ export function ProfessorFagaPage() {
           {avulsas.length === 0 ? (
             <p className={estilos.vazio}>{fagas.length ? "Todos os alunos estão em turmas." : "Nenhuma FAGA avulsa."}</p>
           ) : (
-            <ul className={estilos.linhas}>
-              {avulsas.map((f) => {
-                const { feitas, total } = resumo(f);
-                const pct = total ? Math.round((feitas / total) * 100) : 0;
-                const itens = itensAvulsa(f);
-                return (
-                  <li key={f.id} className={estilos.linha} onContextMenu={noPonto(itens)}>
-                    <button type="button" className={estilos.principal} onClick={() => abrirAvulsa(f)}>
-                      <span className={estilos.nome}>{f.aluno}</span>
-                      <span className={estilos.detalhe}>{f.livro || "Livro não informado"}</span>
-                      <span className={estilos.numero}>
-                        {f.faixas.length} aula(s)
-                        <small>
-                          {feitas} de {total} atividades
-                        </small>
-                      </span>
-                      <span className={estilos.avanco}>
-                        <span className={estilos.progresso} aria-hidden="true">
-                          <span style={{ width: `${pct}%` }} />
-                        </span>
-                        <small>{pct}%</small>
-                      </span>
-                    </button>
-                    <button type="button" className={estilos.mais} aria-label={`Ações da FAGA de ${f.aluno}`} aria-haspopup="menu" onClick={noBotao(itens)}>
-                      <Icone nome="mais-opcoes" tamanho={18} />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            renderAvulsas(avulsas)
           )}
         </>
       )}
