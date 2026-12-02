@@ -14,6 +14,7 @@ import { MensagemHistorico } from "./MensagemHistorico";
 import { MensagemResultado } from "./MensagemResultado";
 import { dataHora, duracao, hora, nota, situacaoDaNota, tamanhoLegivel } from "./formato";
 import { useProfessor } from "./ProfessorLayout";
+import { RespostasEscrita } from "./RespostasEscrita";
 import estilos from "./ProfessorEnvioPage.module.css";
 
 type Estado =
@@ -184,6 +185,9 @@ function Respostas({ envio, prova }: { envio: Envio; prova: ProvaInterativa | nu
         Respostas
       </h2>
       {!prova && <p className={estilos.suave}>A prova saiu do portal depois do envio: as respostas aparecem sem o enunciado.</p>}
+      {prova?.tipo === "escrita" ? (
+        <RespostasEscrita prova={prova} respostas={envio.respostas} />
+      ) : (
       <ol className={estilos.respostas}>
         {envio.respostas.map((resposta, i) => {
           if (prova?.tipo === "descritiva") {
@@ -309,6 +313,7 @@ function Respostas({ envio, prova }: { envio: Envio; prova: ProvaInterativa | nu
           );
         })}
       </ol>
+      )}
     </section>
   );
 }

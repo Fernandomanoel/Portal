@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 
 import { Icone } from "@/components/Icone";
-import { TENTATIVAS_POR_QUESTAO, ehAutocorrigida, ehPratica, totalDeQuestoes, type ProvaParaAluno } from "@/types/quiz";
+import { TENTATIVAS_POR_QUESTAO, ehAutocorrigida, ehEscrita, ehPratica, totalDeQuestoes, type ProvaParaAluno } from "@/types/quiz";
 import estilos from "./ProvaAplicada.module.css";
 
 interface Props {
@@ -47,10 +47,16 @@ export function ProvaIdentificacao({ prova, travada, aoComecar, aoVoltar }: Prop
               {prova.envioArquivo.extensoes.join(", ")})
             </li>
           )}
+          {ehEscrita(prova) && (
+            <li>
+              <Icone nome="lapis" tamanho={18} />
+              O professor(a) corrige a prova à mão e lança a nota com observações. Não há correção automática.
+            </li>
+          )}
           <li>
             <Icone nome={travada ? "cadeado" : "link"} tamanho={18} />
             {travada
-              ? "A prova abre em tela cheia. Se você sair dela, trocar de aba ou de janela, ela trava até o professor liberar."
+              ? "A prova abre em tela cheia. Depois que você entra, não pode sair: se trocar de aba ou de janela, ela trava e só volta com o login do professor(a)."
               : "Nesta prova você pode usar outras abas e programas."}
           </li>
           <li>

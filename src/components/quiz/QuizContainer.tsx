@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useBlocker, useNavigate } from "react-router-dom";
 
 import { useProvaEmAndamento } from "@/hooks/ProvaEmAndamento";
@@ -6,13 +6,14 @@ import { useTravaProva } from "@/hooks/useTravaProva";
 import { ErroApi, aceitarResultadoProvisorio, enviarProva, verificarItem } from "@/lib/apiProvas";
 import { lerFicha } from "@/lib/unidade";
 import type { ReciboEnvio, SaidaProva } from "@/types/envio";
-import { ehAutocorrigida, ehDescritiva, ehMista, ehPratica, totalDeQuestoes, type ProvaParaAluno, type ResultadoItem } from "@/types/quiz";
+import { ehAutocorrigida, ehDescritiva, ehEscrita, ehMista, ehPratica, todasAsQuestoesEscrita, totalDeQuestoes, type ProvaParaAluno, type ResultadoItem } from "@/types/quiz";
 import { CampoArquivo, problemaDoArquivo } from "./CampoArquivo";
 import { ProvaBloqueada } from "./ProvaBloqueada";
 import { ProvaIdentificacao } from "./ProvaIdentificacao";
 import { QuizAceitarResultado } from "./QuizAceitarResultado";
 import { QuizAutocorrigida } from "./QuizAutocorrigida";
 import { QuizDescritiva } from "./QuizDescritiva";
+import { QuizEscrita, estaRespondida, respostaVaziaEscrita, type RespostaEscrita } from "./QuizEscrita";
 import { QuizMista } from "./QuizMista";
 import { QuizMultiplaEscolha } from "./QuizMultiplaEscolha";
 import { QuizNota } from "./QuizNota";
@@ -71,6 +72,7 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
   const [chave] = useState(() => crypto.randomUUID());
   const [escolhas, definirEscolhas] = useState<Record<number, number>>({});
   const [textos, definirTextos] = useState<string[]>(() => Array.from({ length: totalQuestoes }, () => ""));
+  const [escrita, definirEscrita] = useState<RespostaEscrita[]>(() => (ehEscrita(prova) ? todasAsQuestoesEscrita(prova).map(respostaVaziaEscrita) : []));
   const [valores, definirValores] = useState<Record<string, string>[]>(() => Array.from({ length: totalQuestoes }, () => ({})));
   const [resultados, definirResultados] = useState<(ResultadoItem | undefined)[]>([]);
   const [testando, definirTestando] = useState<number | null>(null);
@@ -80,6 +82,20 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
   const [mostrarAceitar, definirMostrarAceitar] = useState(false);
   const [aceitando, definirAceitando] = useState(false);
   const [erroAceitar, definirErroAceitar] = useState<string | null>(null);
+
+  // Prova escrita tem fundo próprio (um degradê por prova) enquanto está aberta.
+  const tema = ehEscrita(prova) ? prova.tema : null;
+  useEffect(() => {
+    if (!tema) return;
+    const corpo = document.body;
+    const antes = { fundo: corpo.style.background, fixo: corpo.style.backgroundAttachment };
+    corpo.style.background = `linear-gradient(160deg, ${tema.de}, ${tema.para}) fixed`;
+    return () => {
+      corpo.style.background = antes.fundo;
+      corpo.style.backgroundAttachment = antes.fixo;
+    };
+  }, [tema]);
+  const estiloTema = tema ? ({ "--prova-de": tema.de, "--prova-para": tema.para, "--prova-destaque": tema.destaque } as CSSProperties) : undefined;
 
   const emAndamento = fase.tipo === "respondendo" || fase.tipo === "enviando";
   const saidaPendente = saidas.find((saida) => !saida.liberadaEm) ?? null;
@@ -107,7 +123,9 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
 
   const respondidas = ehPratica(prova)
     ? 0
-    : ehAutocorrigida(prova)
+    : ehEscrita(prova)
+      ? todasAsQuestoesEscrita(prova).filter((q, i) => estaRespondida(q, escrita[i])).length
+      : ehAutocorrigida(prova)
       ? resultados.filter((resultado) => resultado?.certo).length
       : ehDescritiva(prova)
       ? textos.filter((texto) => texto.trim().length > 0).length
@@ -118,9 +136,10 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
   const problemaArquivo = arquivo && prova.envioArquivo ? problemaDoArquivo(arquivo, prova.envioArquivo) : null;
   const faltaArquivo = !!prova.envioArquivo?.obrigatorio && !arquivo;
   // Na prova com teste na hora, o aluno envia quando quiser: o que não estiver certo vale zero.
-  const completa = (ehAutocorrigida(prova) || respondidas === totalQuestoes) && !faltaArquivo && !problemaArquivo;
+  const completa = (ehAutocorrigida(prova) || ehEscrita(prova) || respondidas === totalQuestoes) && !faltaArquivo && !problemaArquivo;
 
   const pendencia = useMemo(() => {
+    if (ehEscrita(prova)) return `${respondidas} de ${totalQuestoes} questões respondidas. Questão em branco fica sem pontos; o professor corrige tudo à mão.`;
     if (ehAutocorrigida(prova)) return `${respondidas} de ${totalQuestoes} questões certas. A nota vale a última resposta testada de cada questão.`;
     if (respondidas < totalQuestoes) return `Responda todas as questões (${respondidas} de ${totalQuestoes}).`;
     if (faltaArquivo) return "Anexe o arquivo da prova.";
@@ -146,7 +165,9 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
     definirErroEnvio(null);
     const respostas = ehPratica(prova)
       ? []
-      : ehAutocorrigida(prova)
+      : ehEscrita(prova)
+        ? escrita
+        : ehAutocorrigida(prova)
         ? prova.itens.map((_, i) => JSON.stringify(valores[i] ?? {}))
         : ehDescritiva(prova)
         ? textos
@@ -201,7 +222,7 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
 
   if (fase.tipo === "identificacao") {
     return (
-      <div className={estilos.prova}>
+      <div className={tema ? `${estilos.prova} ${estilos.escrita}` : estilos.prova} style={estiloTema}>
         <ProvaIdentificacao prova={prova} travada={travada} aoComecar={comecar} aoVoltar={() => navegar(voltarPara)} />
       </div>
     );
@@ -214,7 +235,7 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
     const notaProvisoria = pendente ? Math.round((recibo.correcao!.acertos / recibo.correcao!.total) * 100) / 10 : null;
 
     return (
-      <div className={estilos.prova}>
+      <div className={tema ? `${estilos.prova} ${estilos.escrita}` : estilos.prova} style={estiloTema}>
         <header className={estilos.topo}>
           <h1 className={estilos.titulo}>{prova.titulo}</h1>
         </header>
@@ -260,7 +281,7 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
   }
 
   return (
-    <div className={estilos.prova}>
+    <div className={tema ? `${estilos.prova} ${estilos.escrita}` : estilos.prova} style={estiloTema}>
       <header className={estilos.topo}>
         <div className={estilos.topoTexto}>
           <h1 className={estilos.titulo}>{prova.titulo}</h1>
@@ -276,6 +297,8 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
 
       {ehPratica(prova) ? (
         <QuizPratica prova={prova} />
+      ) : ehEscrita(prova) ? (
+        <QuizEscrita prova={prova} respostas={escrita} aoResponder={(i, valor) => definirEscrita((atual) => atual.map((v, k) => (k === i ? valor : v)))} />
       ) : ehDescritiva(prova) ? (
         <QuizDescritiva
           prova={prova}

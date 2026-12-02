@@ -636,3 +636,29 @@ legend.enunciado {
   border-radius: var(--radius);
   background: #000;
 }
+
+/* ---------- Prova escrita: fundo em degradê próprio e visual mais solto que o das provas de Informática ---------- */
+.escrita {
+  max-width: 820px;
+}
+
+.escrita .topo {
+  background: linear-gradient(120deg, var(--prova-de), var(--prova-para));
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 28px;
+}
+
+.escrita .acoes {
+  padding: var(--space-4) var(--space-5);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.22);
+}
+
+.escrita .enviar {
+  background: linear-gradient(120deg, var(--prova-de), var(--prova-para));
+}
+
+.escrita .enviar:disabled {
+  background: var(--surface-soft);
+}

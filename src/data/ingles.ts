@@ -94,7 +94,13 @@ export const ATALHOS_INGLES: AtalhoIngles[] = [
   },
 ];
 
-export const PROVAS_INGLES: ProvaIngles[] = [];
+export const PROVAS_INGLES: ProvaIngles[] = [
+  { tipo: "quiz", rotulo: "Flashback 1 · Written Test", caminho: "Ingles/flashback-1", tamanho: "24 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 2 · Written Test", caminho: "Ingles/flashback-2", tamanho: "24 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 3 · Written Test", caminho: "Ingles/flashback-3", tamanho: "20 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 4 · Written Test", caminho: "Ingles/flashback-4", tamanho: "30 questões", grupo: "Flashback" },
+  { tipo: "quiz", rotulo: "Flashback 5 · Written Test", caminho: "Ingles/flashback-5", tamanho: "25 questões", grupo: "Flashback" },
+];
 
 export function acharAtividadeIngles(slug: string): AtividadeIngles | undefined {
   return ATIVIDADES_INGLES.find((atividade) => atividade.slug === slug);

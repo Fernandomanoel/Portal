@@ -23,7 +23,7 @@ Depois de criar ou renomear um `.prova.ts`, rode `npm run dev` ou
 `npm run build`: os dois regeneram `servidor/provas.gerado.ts`, a lista de
 provas que o servidor conhece.
 
-## Os cinco tipos
+## Os seis tipos
 
 ### Múltipla escolha — corrigida na hora
 
@@ -116,6 +116,36 @@ passos antes de mandar, porque é definitivo: uma vez aceito, essa parte não
 volta a ficar disponível para o professor revisar. **`respostasAceitas` é
 gabarito**: nunca vaza pro navegador do aluno (o servidor tira antes de
 entregar a prova), só a área do professor vê a lista completa.
+
+### Escrita — formulário com correção manual e fundo próprio
+
+Para provas que vieram de formulário (Flashback de Inglês): tarefas com lacunas no meio da frase
+(`_____` vira um campo), respostas escritas e escolhas. **Nada é corrigido sozinho**: o professor vê as
+respostas na área do professor e lança a nota e as observações. Cada prova tem `tema` (degradê de fundo)
+e o visual é próprio, diferente das provas de Informática. O aluno só digita o nome. A prova é travada
+como as outras: depois de entrar, só volta com o login do professor.
+
+```ts
+const prova: ProvaInterativa = {
+  tipo: "escrita",
+  titulo: "FLASHBACK 1 - WRITTEN TEST",
+  tema: { de: "#0284c7", para: "#4f46e5", destaque: "#4f46e5" },
+  tarefas: [
+    {
+      titulo: "TASK 1: Fill in the blanks.",
+      banco: ["to want", "to have"],
+      questoes: [
+        { tipo: "lacunas", rotulo: "1", pontos: 2, enunciado: "I ______ English at school." },
+        { tipo: "texto", rotulo: "2", enunciado: "What’s your name?" },
+        { tipo: "escolha", rotulo: "3", enunciado: "restaurant", opcoes: ["to go to the", "to go to", "to go"] },
+      ],
+    },
+  ],
+};
+```
+
+Arquivos em `Ingles/` (o servidor deriva a área do caminho) e a entrada em `PROVAS_INGLES`
+(`src/data/ingles.ts`). Figuras ficam em `public/provas/ingles/`.
 
 ### Autocorrigida — "Testar resposta", com 3 tentativas por questão
 
