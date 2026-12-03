@@ -643,8 +643,14 @@ legend.enunciado {
   padding-top: var(--space-4);
 }
 
+/* Durante a prova a folha é mais larga: tem redação e textos longos. */
+.escritaLarga {
+  max-width: 1000px;
+}
+
 .escrita .topo {
-  top: var(--space-2);
+  /* O título rola junto com a página: fixo, ele cortava as questões que passavam por baixo. */
+  position: static;
   margin-bottom: var(--space-5);
   padding: var(--space-3) var(--space-5);
   border: 1px solid color-mix(in srgb, var(--prova-destaque) 22%, var(--line));
@@ -652,7 +658,6 @@ legend.enunciado {
   border-radius: 8px;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   color: var(--ink);
-  backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px rgba(30, 41, 90, 0.16);
 }
 

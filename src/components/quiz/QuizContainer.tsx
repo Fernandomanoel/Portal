@@ -283,7 +283,7 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
   }
 
   return (
-    <div className={tema ? `${estilos.prova} ${estilos.escrita}` : estilos.prova} style={estiloTema}>
+    <div className={tema ? `${estilos.prova} ${estilos.escrita} ${estilos.escritaLarga}` : estilos.prova} style={estiloTema}>
       <header className={estilos.topo}>
         <div className={estilos.topoTexto}>
           <h1 className={estilos.titulo}>{prova.titulo}</h1>
