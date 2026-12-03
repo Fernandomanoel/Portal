@@ -25,6 +25,13 @@ import { ParesTransformacao } from "./ParesTransformacao";
 import { PerguntasLivres } from "./PerguntasLivres";
 import { Ponte } from "./Ponte";
 import { VerdadeiroFalso } from "./VerdadeiroFalso";
+import { EscritaCriterios } from "./EscritaCriterios";
+import { ExploradorVisual } from "./ExploradorVisual";
+import { PlacasTransito } from "./PlacasTransito";
+import { Transcricao } from "./Transcricao";
+import { VariacaoUkUs } from "./VariacaoUkUs";
+import { VeiculosEstrada } from "./VeiculosEstrada";
+import { VideoYoutube } from "./VideoYoutube";
 
 /** Escolhe o componente de cada tipo de bloco da aula. */
 export function BlocoAula({ bloco }: { bloco: DadosBloco }) {
@@ -81,5 +88,19 @@ export function BlocoAula({ bloco }: { bloco: DadosBloco }) {
       return <NuvemECartas bloco={bloco} />;
     case "casos-escrita":
       return <CasosEscrita bloco={bloco} />;
+    case "video-youtube":
+      return <VideoYoutube bloco={bloco} />;
+    case "transcricao":
+      return <Transcricao bloco={bloco} />;
+    case "variacao-uk-us":
+      return <VariacaoUkUs bloco={bloco} />;
+    case "explorador-visual":
+      return <ExploradorVisual bloco={bloco} />;
+    case "placas-transito":
+      return <PlacasTransito bloco={bloco} />;
+    case "veiculos-estrada":
+      return <VeiculosEstrada bloco={bloco} />;
+    case "escrita-criterios":
+      return <EscritaCriterios bloco={bloco} />;
   }
 }

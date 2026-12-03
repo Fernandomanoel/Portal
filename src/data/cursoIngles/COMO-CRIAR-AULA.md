@@ -35,7 +35,7 @@ export default aula;
 **Blocos disponíveis** (campo `tipo`; os campos de cada um estão em `BlocoAula`): `heroi`, `cabecalho`, `perguntas-livres`,
 `mapa-corpo`, `flashcards`, `destaque-regra`, `ligar-causas`, `escolher-lacuna`, `link-passo`, `lista-ouvir`, `caixa-regra`,
 `cartao-exemplos`, `dica`, `dica-contraste`, `ponte`, `aviso`, `pares-transformacao`, `cartao`, `lacunas-texto`,
-`verdadeiro-falso`, `combinar-frases`, `escrita-guiada`, `deck-audio`, `dialogos-lacunas`, `nuvem-e-cartas`, `casos-escrita`.
+`verdadeiro-falso`, `combinar-frases`, `escrita-guiada`, `deck-audio`, `dialogos-lacunas`, `nuvem-e-cartas`, `casos-escrita`, `video-youtube`, `transcricao`, `variacao-uk-us`, `explorador-visual`, `placas-transito`, `veiculos-estrada`, `escrita-criterios`. Desenhos em SVG vão como texto e passam por `limparSvg` (`src/lib/svgSeguro.ts`), que só deixa tags e atributos de desenho.
 Uma mecânica nova pede um bloco novo (tipo em `aulaIngles.ts`, componente em `src/components/cursoIngles/` e um `case`
 em `BlocoAula.tsx`), e a confirmação de quem decide o formato.
 
