@@ -89,12 +89,22 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
   useEffect(() => {
     if (!tema) return;
     const corpo = document.body;
-    const antes = { fundo: corpo.style.background, fixo: corpo.style.backgroundAttachment };
+    const raiz = document.documentElement;
+    const antes = { fundo: corpo.style.background, fixo: corpo.style.backgroundAttachment, tema: raiz.dataset.theme };
     corpo.style.background = fundoDoTema(tema);
     corpo.style.backgroundAttachment = "fixed";
+    // Os degradês pastel só foram desenhados para o tema claro: a prova o fixa sem mexer na preferência salva (localStorage).
+    raiz.dataset.theme = "light";
+    const vigia = new MutationObserver(() => {
+      if (raiz.dataset.theme !== "light") raiz.dataset.theme = "light";
+    });
+    vigia.observe(raiz, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
+      vigia.disconnect();
       corpo.style.background = antes.fundo;
       corpo.style.backgroundAttachment = antes.fixo;
+      if (antes.tema === undefined) delete raiz.dataset.theme;
+      else raiz.dataset.theme = antes.tema;
     };
   }, [tema]);
   const estiloTema = tema ? ({ "--prova-de": tema.de, "--prova-para": tema.para, "--prova-destaque": tema.destaque } as CSSProperties) : undefined;
