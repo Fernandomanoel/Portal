@@ -13,7 +13,7 @@
 
 .coluna {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
   min-width: 0;
 }
 
@@ -22,14 +22,12 @@
   top: var(--space-4);
   display: grid;
   gap: var(--space-4);
-  max-height: calc(100vh - var(--space-6));
-  overflow-y: auto;
+  min-width: 0;
 }
 
 @media (max-width: 1024px) {
   .lateral {
     position: static;
-    max-height: none;
   }
 }
 
@@ -296,11 +294,19 @@
 }
 
 .salvo {
-  display: flex;
-  align-items: center;
+  display: grid;
   gap: var(--space-2);
-  margin: 0;
   color: var(--success);
   font-size: var(--text-sm);
   font-weight: 600;
+}
+
+.salvo span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.salvo .secundario {
+  color: var(--ink);
 }

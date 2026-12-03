@@ -423,3 +423,48 @@
     order: -1;
   }
 }
+
+/* ---------- Prova escrita (Inglês) ---------- */
+
+.paginaEscrita {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: 2px solid var(--line);
+}
+
+.aba {
+  margin-bottom: -2px;
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aba[aria-selected="true"] {
+  border-bottom-color: var(--brand);
+  color: var(--brand-deep);
+}
+
+.aba:hover:not(:disabled):not([aria-selected="true"]) {
+  color: var(--ink);
+}
+
+.aba:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.aba:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}

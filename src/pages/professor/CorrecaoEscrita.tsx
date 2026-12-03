@@ -6,7 +6,6 @@ import { ErroApi, lancarNota } from "@/lib/apiProvas";
 import { formatarPontos } from "@/lib/escolhaNaFrase";
 import type { Envio } from "@/types/envio";
 import { todasAsQuestoesEscrita, type ProvaEscrita } from "@/types/quiz";
-import { MensagemInglesHistorico } from "./MensagemInglesHistorico";
 import { nota, dataHora } from "./formato";
 import { RespostaDaQuestao } from "./RespostasEscrita";
 import estilos from "./CorrecaoEscrita.module.css";
@@ -16,6 +15,7 @@ interface Props {
   prova: ProvaEscrita;
   aoAtualizar: (envio: Envio) => void;
   aoSessaoVencida: () => void;
+  aoAbrirMensagem: () => void;
 }
 
 const arredondar = (v: number) => Math.round(v * 100) / 100;
@@ -39,7 +39,7 @@ function lerRascunho(id: string, total: number): (number | null)[] | null {
 }
 
 /** Correção manual da prova escrita: questão a questão (certa, errada ou fração dos pontos) ou direto pela nota geral. */
-export function CorrecaoEscrita({ envio, prova, aoAtualizar, aoSessaoVencida }: Props) {
+export function CorrecaoEscrita({ envio, prova, aoAtualizar, aoSessaoVencida, aoAbrirMensagem }: Props) {
   const questoes = useMemo(() => todasAsQuestoesEscrita(prova), [prova]);
   const [pontos, definirPontos] = useState<(number | null)[]>(() => envio.pontosQuestoes ?? lerRascunho(envio.id, questoes.length) ?? questoes.map(() => null));
   const [manual, definirManual] = useState(envio.nota !== null && !envio.pontosQuestoes);
@@ -238,16 +238,21 @@ export function CorrecaoEscrita({ envio, prova, aoAtualizar, aoSessaoVencida }: 
             </p>
           )}
           {salvo && (
-            <p className={estilos.salvo} role="status">
-              <Icone nome="check" tamanho={16} /> Nota lançada.
-            </p>
+            <div className={estilos.salvo} role="status">
+              <span>
+                <Icone nome="check" tamanho={16} /> Nota lançada.
+              </span>
+              <button type="button" className={estilos.secundario} onClick={aoAbrirMensagem}>
+                Abrir a mensagem do histórico
+              </button>
+            </div>
           )}
           <button type="button" className={estilos.principal} disabled={salvando || notaFinal === null} onClick={lancar}>
             {salvando ? "Salvando…" : jaCorrigida ? "Atualizar a correção" : "Lançar a nota"}
           </button>
         </section>
 
-        {jaCorrigida ? <MensagemInglesHistorico key={`${envio.id}-${envio.nota}`} envio={envio} /> : <p className={estilos.suave}>A mensagem do histórico e da nota aparece aqui depois que você lançar a nota.</p>}
+        <p className={estilos.suave}>Depois de lançar a nota, a mensagem do histórico e da nota abre na aba ao lado de «Correção da prova».</p>
       </aside>
     </div>
   );
