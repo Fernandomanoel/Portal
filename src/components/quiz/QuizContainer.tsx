@@ -4,6 +4,7 @@ import { useBlocker, useNavigate } from "react-router-dom";
 import { useProvaEmAndamento } from "@/hooks/ProvaEmAndamento";
 import { useTravaProva } from "@/hooks/useTravaProva";
 import { ErroApi, aceitarResultadoProvisorio, enviarProva, verificarItem } from "@/lib/apiProvas";
+import { fundoDoTema } from "@/lib/temaProva";
 import { lerFicha } from "@/lib/unidade";
 import type { ReciboEnvio, SaidaProva } from "@/types/envio";
 import { ehAutocorrigida, ehDescritiva, ehEscrita, ehMista, ehPratica, todasAsQuestoesEscrita, totalDeQuestoes, type ProvaParaAluno, type ResultadoItem } from "@/types/quiz";
@@ -89,7 +90,8 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
     if (!tema) return;
     const corpo = document.body;
     const antes = { fundo: corpo.style.background, fixo: corpo.style.backgroundAttachment };
-    corpo.style.background = `linear-gradient(160deg, ${tema.de}, ${tema.para}) fixed`;
+    corpo.style.background = fundoDoTema(tema);
+    corpo.style.backgroundAttachment = "fixed";
     return () => {
       corpo.style.background = antes.fundo;
       corpo.style.backgroundAttachment = antes.fixo;

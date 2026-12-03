@@ -3,20 +3,20 @@
   position: relative;
   margin-bottom: var(--space-6);
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface);
-  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.24);
+  box-shadow: 0 10px 30px rgba(30, 41, 90, 0.14);
 }
 
 .faixa {
   padding: var(--space-4) var(--space-5);
-  background: linear-gradient(110deg, color-mix(in srgb, var(--prova-de) 78%, #000), color-mix(in srgb, var(--prova-para) 78%, #000));
-  color: #fff;
+  border-left: 5px solid var(--prova-destaque);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--prova-de) 62%, var(--surface)), color-mix(in srgb, var(--prova-para) 40%, var(--surface)));
 }
 
 .tituloTarefa {
   margin: 0;
-  color: #fff;
+  color: var(--ink);
   font-family: var(--font-display);
   font-size: var(--text-base);
   font-weight: 800;

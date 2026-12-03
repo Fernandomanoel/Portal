@@ -177,12 +177,17 @@ export interface ProvaAutocorrigida extends RegrasProva {
   itens: ItemProva[];
 }
 
-/** Fundo da prova escrita: cada prova tem o seu degradê (cores CSS). */
+/** Fundo da prova escrita: um degradê pastel e formas suaves, diferentes em cada prova. */
 export interface TemaProva {
+  /** Cores pastel do degradê de fundo (cores CSS). */
   de: string;
   para: string;
-  /** Cor de destaque dos números e dos botões da prova. */
+  /** Cor escura de destaque (números, botão, linhas), com bom contraste sobre branco. */
   destaque: string;
+  /** Desenho suave por cima do degradê. */
+  forma: "riscos" | "bolhas" | "ondas" | "malha";
+  /** Inclinação do degradê, em graus. */
+  angulo: number;
 }
 
 /**

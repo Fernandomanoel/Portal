@@ -8,9 +8,11 @@ const prova: ProvaInterativa = {
   "tipo": "escrita",
   "titulo": "FLASHBACK 5 - WRITTEN TEST",
   "tema": {
-    "de": "#d97706",
-    "para": "#65a30d",
-    "destaque": "#b45309"
+    "de": "#d0edfb",
+    "para": "#a4c1f4",
+    "destaque": "#276e91",
+    "forma": "riscos",
+    "angulo": 175
   },
   "tarefas": [
     {
