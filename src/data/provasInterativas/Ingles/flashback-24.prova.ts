@@ -25,7 +25,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "heavy",
             "tall"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.2",
@@ -34,7 +35,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "long",
             "tall"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.3",
@@ -43,7 +45,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "far",
             "short"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.4",
@@ -52,7 +55,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "wide",
             "thick"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.5",
@@ -61,7 +65,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "thick",
             "long"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.6",
@@ -70,7 +75,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "short",
             "small"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.7",
@@ -79,7 +85,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "big",
             "tall"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.8",
@@ -88,7 +95,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "high",
             "tall"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.9",
@@ -97,7 +105,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "long",
             "light"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.10",
@@ -106,7 +115,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "short",
             "small"
-          ]
+          ],
+          "pontos": 4.76
         }
       ]
     },
@@ -121,7 +131,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.2",
@@ -131,7 +142,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.3",
@@ -141,7 +153,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.4",
@@ -151,7 +164,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.5",
@@ -161,7 +175,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.6",
@@ -171,7 +186,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.7",
@@ -181,7 +197,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.8",
@@ -191,7 +208,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.9",
@@ -201,7 +219,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.10",
@@ -211,7 +230,8 @@ const prova: ProvaInterativa = {
             "somebody",
             "anybody",
             "nobody"
-          ]
+          ],
+          "pontos": 4.76
         }
       ]
     },
@@ -222,6 +242,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Your son wants to write a letter to Santa Claus asking for a new bike. Help him by adding all sorts of information, the highlights of his past year, and how he behaved both at home and at school. You should also tell Santa about the importance of helping the underdog at this time of the year.",
+          "pontos": 4.8,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

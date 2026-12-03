@@ -209,3 +209,16 @@
     padding-inline: var(--space-4);
   }
 }
+
+.completa {
+  padding: 0 var(--space-2);
+  border-bottom: 2px solid var(--prova-destaque);
+  background: color-mix(in srgb, var(--prova-destaque) 14%, transparent);
+  color: var(--prova-destaque);
+  font-weight: 800;
+}
+
+.semResposta {
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}

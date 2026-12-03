@@ -32,61 +32,61 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "texto",
           "enunciado": "Elas já têm um encontro hoje.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2",
           "tipo": "texto",
           "enunciado": "Você sempre abre esta porta à noite?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3",
           "tipo": "texto",
           "enunciado": "Que tal um pouco de café?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "4",
           "tipo": "texto",
           "enunciado": "Meu colega de trabalho entende nosso chefe.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "5",
           "tipo": "texto",
           "enunciado": "Graças a Deus que eu falo inglês.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "6",
           "tipo": "texto",
           "enunciado": "O que você sabe jogar?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "7",
           "tipo": "texto",
           "enunciado": "Ela levanta cedo às sextas-feiras.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "8",
           "tipo": "texto",
           "enunciado": "Ele toca flauta para a mãe dele.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "9",
           "tipo": "texto",
           "enunciado": "Estou insatisfeito com meu salário.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "10",
           "tipo": "texto",
           "enunciado": "Talvez elas aprendam a jogar cartas.",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -113,7 +113,7 @@ const prova: ProvaInterativa = {
             "until",
             "from"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2",
@@ -125,7 +125,7 @@ const prova: ProvaInterativa = {
             "until",
             "from"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3",
@@ -137,7 +137,7 @@ const prova: ProvaInterativa = {
             "until",
             "from"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "4",
@@ -149,7 +149,7 @@ const prova: ProvaInterativa = {
             "from",
             "it's"
           ],
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -170,7 +170,7 @@ const prova: ProvaInterativa = {
             "know",
             "know how"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2",
@@ -180,7 +180,7 @@ const prova: ProvaInterativa = {
             "knows",
             "knows how"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "3",
@@ -190,7 +190,7 @@ const prova: ProvaInterativa = {
             "know",
             "know how"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "4",
@@ -200,7 +200,7 @@ const prova: ProvaInterativa = {
             "know",
             "know how"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "5",
@@ -210,7 +210,7 @@ const prova: ProvaInterativa = {
             "know",
             "know how"
           ],
-          "pontos": 1
+          "pontos": 1.43
         }
       ]
     },
@@ -223,7 +223,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Organize por partes do dia:",
-          "pontos": 7,
+          "pontos": 10.01,
           "linhas": 9,
           "placeholder": "Write your routine here…",
           "complemento": "In the morning: I wake up, I brush my teeth, I have breakfast...\nIn the afternoon: I have lunch, I study, I go out...\nAt night: I have dinner, I watch TV, I sleep...\nUse conectores simples como then, after that, usually, every day."

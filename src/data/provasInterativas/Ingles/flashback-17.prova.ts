@@ -28,7 +28,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "borrow",
             "lend"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.2",
@@ -37,7 +38,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "borrow",
             "lend"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.3",
@@ -46,7 +48,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "borrowing",
             "lending"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.4",
@@ -55,7 +58,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "borrow",
             "lend"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.5",
@@ -64,7 +68,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "borrow",
             "lend"
-          ]
+          ],
+          "pontos": 4.76
         }
       ]
     },
@@ -74,57 +79,68 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "2.1",
           "tipo": "lacunas",
-          "enunciado": "Monica __________ to Dubai several times. That’s her favorite vacation spot. (to go)"
+          "enunciado": "Monica __________ to Dubai several times. That’s her favorite vacation spot. (to go)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.2",
           "tipo": "lacunas",
-          "enunciado": "For no obvious reason, Peter __________ home earlier from work today. (to come)"
+          "enunciado": "For no obvious reason, Peter __________ home earlier from work today. (to come)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.3",
           "tipo": "lacunas",
-          "enunciado": "She experienced intense pain when she __________ her leg. (to break)"
+          "enunciado": "She experienced intense pain when she __________ her leg. (to break)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.4",
           "tipo": "lacunas",
-          "enunciado": "__________ Ann lately? (to see)"
+          "enunciado": "__________ Ann lately? (to see)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.5",
           "tipo": "lacunas",
-          "enunciado": "I __________ from her in weeks. (to hear)"
+          "enunciado": "I __________ from her in weeks. (to hear)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.6",
           "tipo": "lacunas",
-          "enunciado": "Gee! I just can’t remember where I __________ my necklace! (to put)"
+          "enunciado": "Gee! I just can’t remember where I __________ my necklace! (to put)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.7",
           "tipo": "lacunas",
-          "enunciado": "She __________ to the same school since kindergarten. (to go)"
+          "enunciado": "She __________ to the same school since kindergarten. (to go)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.8",
           "tipo": "lacunas",
-          "enunciado": "I __________ a terrible time at the restaurant last night. (to have)"
+          "enunciado": "I __________ a terrible time at the restaurant last night. (to have)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.9",
           "tipo": "lacunas",
-          "enunciado": "They __________ each other since he moved to San Francisco. (to see)"
+          "enunciado": "They __________ each other since he moved to San Francisco. (to see)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.10",
           "tipo": "lacunas",
-          "enunciado": "They still __________ whether they want kids or not. (to decide)"
+          "enunciado": "They still __________ whether they want kids or not. (to decide)",
+          "pontos": 4.76
         },
         {
           "rotulo": "2.11",
           "tipo": "lacunas",
-          "enunciado": "Mandy __________ really disappointed with her boss when he promoted Kayla. (to be)"
+          "enunciado": "Mandy __________ really disappointed with her boss when he promoted Kayla. (to be)",
+          "pontos": 4.76
         }
       ]
     },
@@ -134,27 +150,32 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "3.1",
           "tipo": "texto",
-          "enunciado": "Maggie didn’t do the dishes."
+          "enunciado": "Maggie didn’t do the dishes.",
+          "pontos": 4.76
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
-          "enunciado": "What did you do on your vacation?"
+          "enunciado": "What did you do on your vacation?",
+          "pontos": 4.76
         },
         {
           "rotulo": "3.3",
           "tipo": "texto",
-          "enunciado": "Did you hear about the Jacksons? I think they’re moving."
+          "enunciado": "Did you hear about the Jacksons? I think they’re moving.",
+          "pontos": 4.76
         },
         {
           "rotulo": "3.4",
           "tipo": "texto",
-          "enunciado": "Sonja found herself a new job."
+          "enunciado": "Sonja found herself a new job.",
+          "pontos": 4.76
         },
         {
           "rotulo": "3.5",
           "tipo": "texto",
-          "enunciado": "She lived in Miami, in Austin and in Omaha."
+          "enunciado": "She lived in Miami, in Austin and in Omaha.",
+          "pontos": 4.8
         }
       ]
     }

@@ -36,61 +36,61 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "lacunas",
           "enunciado": "I will __________________________ my parents on Saturdays.",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2",
           "tipo": "lacunas",
           "enunciado": "I want to _____________________ in the park.",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3",
           "tipo": "lacunas",
           "enunciado": "Don’t ________________________________ your car! It’s a good one!",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "4",
           "tipo": "lacunas",
           "enunciado": "I’m tired of my job and I want to ________________ a better one.",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "5",
           "tipo": "lacunas",
           "enunciado": "I want to ____________________ to a restaurant downtown.",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "6",
           "tipo": "lacunas",
           "enunciado": "Do you _____________________ to go to school in the morning or in the afternoon?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "7",
           "tipo": "lacunas",
           "enunciado": "I _______________ ____________ (negative) late every day.",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "8",
           "tipo": "lacunas",
           "enunciado": "I ___________ __________ early every Monday.",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "9",
           "tipo": "lacunas",
           "enunciado": "Where do you ______________________ when you want to eat a pizza?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "10",
           "tipo": "lacunas",
           "enunciado": "I ____________ ___________ (negative) my groceries at the mall.",
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -104,31 +104,31 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "texto",
           "enunciado": "Do you like to eat at the mall?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2",
           "tipo": "texto",
           "enunciado": "Do you sleep late every day?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3",
           "tipo": "texto",
           "enunciado": "Where do you like to have lunch?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "4",
           "tipo": "texto",
           "enunciado": "Where do you like buy your clothes?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "5",
           "tipo": "texto",
           "enunciado": "Do you prefer to go to school by car or bus?",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -144,7 +144,7 @@ const prova: ProvaInterativa = {
             "to go to",
             "to go"
           ],
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "2",
@@ -155,7 +155,7 @@ const prova: ProvaInterativa = {
             "to go to",
             "to go"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3",
@@ -166,7 +166,7 @@ const prova: ProvaInterativa = {
             "to go to",
             "to go"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "4",
@@ -177,7 +177,7 @@ const prova: ProvaInterativa = {
             "to go to",
             "to go"
           ],
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "5",
@@ -188,7 +188,7 @@ const prova: ProvaInterativa = {
             "to go to",
             "to go"
           ],
-          "pontos": 3
+          "pontos": 4.29
         }
       ]
     },
@@ -208,25 +208,25 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "lacunas",
           "enunciado": "I prefer ____________________",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "2",
           "tipo": "lacunas",
           "enunciado": "I prefer ____________________",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "3",
           "tipo": "lacunas",
           "enunciado": "I prefer ____________________",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "4",
           "tipo": "lacunas",
           "enunciado": "I prefer ____________________",
-          "pontos": 3
+          "pontos": 4.24
         }
       ]
     }

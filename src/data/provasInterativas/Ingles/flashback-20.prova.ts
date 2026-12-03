@@ -38,7 +38,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.2",
@@ -47,7 +48,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.3",
@@ -56,7 +58,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.4",
@@ -65,7 +68,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.5",
@@ -74,7 +78,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.6",
@@ -83,7 +88,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.7",
@@ -92,7 +98,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.8",
@@ -101,7 +108,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.9",
@@ -110,7 +118,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         },
         {
           "rotulo": "1.10",
@@ -119,7 +128,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "should",
             "might"
-          ]
+          ],
+          "pontos": 3.85
         }
       ]
     },
@@ -141,52 +151,62 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "a)",
           "tipo": "lacunas",
-          "enunciado": "______ the growth of hair on the face of an adult man."
+          "enunciado": "______ the growth of hair on the face of an adult man.",
+          "pontos": 3.85
         },
         {
           "rotulo": "b)",
           "tipo": "lacunas",
-          "enunciado": "______ warm and comfortable."
+          "enunciado": "______ warm and comfortable.",
+          "pontos": 3.85
         },
         {
           "rotulo": "c)",
           "tipo": "lacunas",
-          "enunciado": "______ something said or done to provoke laughter."
+          "enunciado": "______ something said or done to provoke laughter.",
+          "pontos": 3.85
         },
         {
           "rotulo": "d)",
           "tipo": "lacunas",
-          "enunciado": "______ artificial covering of hair."
+          "enunciado": "______ artificial covering of hair.",
+          "pontos": 3.85
         },
         {
           "rotulo": "e)",
           "tipo": "lacunas",
-          "enunciado": "______ porous rubber used for washing or cleaning."
+          "enunciado": "______ porous rubber used for washing or cleaning.",
+          "pontos": 3.85
         },
         {
           "rotulo": "f)",
           "tipo": "lacunas",
-          "enunciado": "______ a piece of fabric placed before an entrance for people to wipe their shoes on."
+          "enunciado": "______ a piece of fabric placed before an entrance for people to wipe their shoes on.",
+          "pontos": 3.85
         },
         {
           "rotulo": "g)",
           "tipo": "lacunas",
-          "enunciado": "______ a piece of transparent fabric worn by brides at weddings."
+          "enunciado": "______ a piece of transparent fabric worn by brides at weddings.",
+          "pontos": 3.85
         },
         {
           "rotulo": "h)",
           "tipo": "lacunas",
-          "enunciado": "______ free from excitement or passion; tranquil."
+          "enunciado": "______ free from excitement or passion; tranquil.",
+          "pontos": 3.85
         },
         {
           "rotulo": "i)",
           "tipo": "lacunas",
-          "enunciado": "______ a brush for removing dust."
+          "enunciado": "______ a brush for removing dust.",
+          "pontos": 3.85
         },
         {
           "rotulo": "j)",
           "tipo": "lacunas",
-          "enunciado": "______ a closet with shelves for dishes."
+          "enunciado": "______ a closet with shelves for dishes.",
+          "pontos": 3.85
         }
       ]
     },
@@ -196,27 +216,32 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "3.1",
           "tipo": "texto",
-          "enunciado": "dress:"
+          "enunciado": "dress:",
+          "pontos": 3.85
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
-          "enunciado": "hands:"
+          "enunciado": "hands:",
+          "pontos": 3.85
         },
         {
           "rotulo": "3.3",
           "tipo": "texto",
-          "enunciado": "haircut:"
+          "enunciado": "haircut:",
+          "pontos": 3.85
         },
         {
           "rotulo": "3.4",
           "tipo": "texto",
-          "enunciado": "true:"
+          "enunciado": "true:",
+          "pontos": 3.85
         },
         {
           "rotulo": "3.5",
           "tipo": "texto",
-          "enunciado": "stay:"
+          "enunciado": "stay:",
+          "pontos": 3.85
         }
       ]
     },
@@ -237,6 +262,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Write the letter:",
+          "pontos": 3.75,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

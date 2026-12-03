@@ -41,7 +41,7 @@ const prova: ProvaInterativa = {
             "C-B-A"
           ],
           "complemento": "a) intelligent\nb) young\nc) nice",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.2",
@@ -54,7 +54,7 @@ const prova: ProvaInterativa = {
             "B-A-D-C"
           ],
           "complemento": "A) wooden\nB) round\nC) small\nD) black",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.3",
@@ -67,7 +67,7 @@ const prova: ProvaInterativa = {
             "C-B-A"
           ],
           "complemento": "A) Clean\nB) Old-fashioned\nC) Flannel",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.4",
@@ -80,7 +80,7 @@ const prova: ProvaInterativa = {
             "C-B-A"
           ],
           "complemento": "A) Spanish\nB) New\nC) Beautiful",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.5",
@@ -93,7 +93,7 @@ const prova: ProvaInterativa = {
             "B-C-A"
           ],
           "complemento": "A) Italian\nB) wonderful\nC) classic",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.6",
@@ -106,7 +106,7 @@ const prova: ProvaInterativa = {
             "B-C-A"
           ],
           "complemento": "A) curly\nB) wonderful\nC) red",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.7",
@@ -119,7 +119,7 @@ const prova: ProvaInterativa = {
             "B-C-A"
           ],
           "complemento": "A) Fantastic\nB) Huge\nC) Stainless-steel",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.8",
@@ -132,7 +132,7 @@ const prova: ProvaInterativa = {
             "B-C-A"
           ],
           "complemento": "A) Brick\nB) Lovely\nC) Old",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.9",
@@ -145,7 +145,7 @@ const prova: ProvaInterativa = {
             "B-C-A"
           ],
           "complemento": "A) Swiss\nB) Weird\nC) Blond",
-          "pontos": 30
+          "pontos": 4.41
         },
         {
           "rotulo": "1.10",
@@ -158,7 +158,7 @@ const prova: ProvaInterativa = {
             "B-C-A"
           ],
           "complemento": "A) serving\nB) tiny\nC) Japanese",
-          "pontos": 30
+          "pontos": 4.41
         }
       ]
     },
@@ -180,49 +180,49 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "lacunas",
           "enunciado": "Mike only uses ______________ materials in his paintings. He only wants the best.",
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "2.2",
           "tipo": "lacunas",
           "enunciado": "After they regenerated the city center, many ______________ stores were inaugurated.",
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "2.3",
           "tipo": "lacunas",
           "enunciado": "Boy scouts have to wear ______________ uniforms, a neutral color.",
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "2.4",
           "tipo": "lacunas",
           "enunciado": "Boy scouts have to wear ______________ uniforms, a neutral color.",
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "2.5",
           "tipo": "lacunas",
           "enunciado": "In tropical countries, it is impossible to wear ______________ shirts because of the heat.",
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "2.6",
           "tipo": "lacunas",
           "enunciado": "Pelé is the most ______________ sportsperson in the world.",
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "2.7",
           "tipo": "lacunas",
           "enunciado": "When preparing for the SAT, students need to keep ______________ notes all the time.",
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "2.8",
           "tipo": "lacunas",
           "enunciado": "Choosing corrupt governors shows how ______________ voters are",
-          "pontos": 20
+          "pontos": 2.94
         }
       ]
     },
@@ -240,7 +240,7 @@ const prova: ProvaInterativa = {
             "rather",
             "highly"
           ],
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "3.2",
@@ -250,7 +250,7 @@ const prova: ProvaInterativa = {
             "pretty",
             "absolutely"
           ],
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "3.3",
@@ -260,7 +260,7 @@ const prova: ProvaInterativa = {
             "completely",
             "extremely"
           ],
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "3.4",
@@ -270,7 +270,7 @@ const prova: ProvaInterativa = {
             "completely",
             "highly"
           ],
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "3.5",
@@ -280,7 +280,7 @@ const prova: ProvaInterativa = {
             "totally",
             "absolutely"
           ],
-          "pontos": 20
+          "pontos": 2.94
         },
         {
           "rotulo": "3.6",
@@ -290,7 +290,7 @@ const prova: ProvaInterativa = {
             "fairly",
             "rather"
           ],
-          "pontos": 20
+          "pontos": 2.94
         }
       ]
     },
@@ -308,7 +308,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 14.74,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

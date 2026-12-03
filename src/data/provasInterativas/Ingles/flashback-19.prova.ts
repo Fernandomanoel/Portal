@@ -37,7 +37,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "have been living",
             "had lived"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.2",
@@ -46,7 +47,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "Having",
             "Have"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.3",
@@ -55,7 +57,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "Have you had",
             "Did you have"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.4",
@@ -64,7 +67,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "haven’t seen",
             "didn’t see"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.5",
@@ -73,7 +77,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "haven’t seen",
             "didn’t see"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.6",
@@ -82,7 +87,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "hasn’t eaten",
             "didn’t eat"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.7",
@@ -91,7 +97,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "am studying",
             "have been studying"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.8",
@@ -100,7 +107,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "has left",
             "left"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.9",
@@ -109,7 +117,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "haven’t spoken",
             "didn’t speak"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "1.10",
@@ -118,7 +127,8 @@ const prova: ProvaInterativa = {
           "opcoes": [
             "have you been working",
             "do you work"
-          ]
+          ],
+          "pontos": 4.76
         }
       ]
     },
@@ -144,7 +154,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.2",
@@ -155,7 +166,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.3",
@@ -166,7 +178,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.4",
@@ -177,7 +190,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.5",
@@ -188,7 +202,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.6",
@@ -199,7 +214,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.7",
@@ -210,7 +226,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.8",
@@ -221,7 +238,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.9",
@@ -232,7 +250,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         },
         {
           "rotulo": "2.10",
@@ -243,7 +262,8 @@ const prova: ProvaInterativa = {
             "could",
             "shouldn't",
             "couldn't"
-          ]
+          ],
+          "pontos": 4.76
         }
       ]
     },
@@ -264,6 +284,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Write the letter:",
+          "pontos": 4.8,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

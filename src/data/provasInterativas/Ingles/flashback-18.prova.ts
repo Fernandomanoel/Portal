@@ -25,22 +25,26 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "2.",
           "tipo": "texto",
-          "enunciado": "It rains so much in this town..."
+          "enunciado": "It rains so much in this town...",
+          "pontos": 6.67
         },
         {
           "rotulo": "3.",
           "tipo": "texto",
-          "enunciado": "My bedroom is so small..."
+          "enunciado": "My bedroom is so small...",
+          "pontos": 6.67
         },
         {
           "rotulo": "4.",
           "tipo": "texto",
-          "enunciado": "Mommy is mad at me..."
+          "enunciado": "Mommy is mad at me...",
+          "pontos": 6.67
         },
         {
           "rotulo": "5.",
           "tipo": "texto",
-          "enunciado": "Your friend is driving so fast."
+          "enunciado": "Your friend is driving so fast.",
+          "pontos": 6.67
         }
       ]
     },
@@ -50,27 +54,32 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "1.1",
           "tipo": "lacunas",
-          "enunciado": "Teenagers are more likely to ______ Pop singers in Twitter. (follow)"
+          "enunciado": "Teenagers are more likely to ______ Pop singers in Twitter. (follow)",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.2",
           "tipo": "lacunas",
-          "enunciado": "Susan’s become famous as the first woman to ______ the State Soccer League. (join)"
+          "enunciado": "Susan’s become famous as the first woman to ______ the State Soccer League. (join)",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.3",
           "tipo": "lacunas",
-          "enunciado": "Horseback ______ is harder than it looks. It takes a professional to do so. (ride)"
+          "enunciado": "Horseback ______ is harder than it looks. It takes a professional to do so. (ride)",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.4",
           "tipo": "lacunas",
-          "enunciado": "You should look for professional help. I’m not good at ______ problems. (manage)"
+          "enunciado": "You should look for professional help. I’m not good at ______ problems. (manage)",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.5",
           "tipo": "lacunas",
-          "enunciado": "______ pills were found in his pocket after the incident. (sleep)"
+          "enunciado": "______ pills were found in his pocket after the incident. (sleep)",
+          "pontos": 6.67
         }
       ]
     },
@@ -83,27 +92,32 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "1.1",
           "tipo": "texto",
-          "enunciado": "She could have come to the party..."
+          "enunciado": "She could have come to the party...",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.2",
           "tipo": "texto",
-          "enunciado": "She could have cleaned the apartment..."
+          "enunciado": "She could have cleaned the apartment...",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.3",
           "tipo": "texto",
-          "enunciado": "She could have bought new bed linen..."
+          "enunciado": "She could have bought new bed linen...",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.4",
           "tipo": "texto",
-          "enunciado": "She could have finished the project in time..."
+          "enunciado": "She could have finished the project in time...",
+          "pontos": 6.67
         },
         {
           "rotulo": "1.5",
           "tipo": "texto",
-          "enunciado": "She could have taken me to school..."
+          "enunciado": "She could have taken me to school...",
+          "pontos": 6.67
         }
       ]
     },
@@ -114,6 +128,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "You’ve just heard about a catastrophe in Asia, and “Doctors without Borders” is already sending their troops to help. But they also need food supplies and money to support people and help them get back on their feet. Write a project on how you would help these citizens affected by the catastrophe.",
+          "pontos": 6.62,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

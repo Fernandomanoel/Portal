@@ -29,35 +29,35 @@ const prova: ProvaInterativa = {
           "tipo": "texto",
           "enunciado": "Does he belong to this church?",
           "complemento": "I don't know ____________",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.2",
           "tipo": "texto",
           "enunciado": "Why are you so aggressive?",
           "complemento": "I don't understand ____________",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.3",
           "tipo": "texto",
           "enunciado": "Were her children naughty?",
           "complemento": "I want to know ____________",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.4",
           "tipo": "texto",
           "enunciado": "Did he miss her?",
           "complemento": "I am not sure ____________",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.5",
           "tipo": "texto",
           "enunciado": "What do you want to tell the bellboy?",
           "complemento": "I am asking you ____________",
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -74,31 +74,31 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "texto",
           "enunciado": "If the teacher doesn't explain it to me, I won't understand it.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
           "enunciado": "If you play well, they'll be proud of you.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
           "enunciado": "If you don't get off here, you'll have to walk for more than fifteen minutes.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
           "enunciado": "If you want to go back home tonight, you can't miss this bus.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.5",
           "tipo": "texto",
           "enunciado": "If you don't tell your mother, she'll find out and get angry.",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -114,31 +114,31 @@ const prova: ProvaInterativa = {
           "rotulo": "3.1",
           "tipo": "texto",
           "enunciado": "She isn't bilingual. She won't get the job.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
           "enunciado": "He is aggressive. I have to shout at him.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.3",
           "tipo": "texto",
           "enunciado": "We don't belong to that club. We can't go to the swimming pool.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.4",
           "tipo": "texto",
           "enunciado": "I am overweight. I don't do any physical activities.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.5",
           "tipo": "texto",
           "enunciado": "We don't trust each other. We don't tell each other anything.",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -158,7 +158,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Write a paragraph saying what people should do if they want to start exercising.",
-          "pontos": 10,
+          "pontos": 14.3,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

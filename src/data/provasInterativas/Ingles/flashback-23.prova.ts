@@ -27,7 +27,8 @@ const prova: ProvaInterativa = {
             "which",
             "when",
             "where"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.2",
@@ -38,7 +39,8 @@ const prova: ProvaInterativa = {
             "which",
             "when",
             "where"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.3",
@@ -49,7 +51,8 @@ const prova: ProvaInterativa = {
             "which",
             "when",
             "where"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.4",
@@ -60,7 +63,8 @@ const prova: ProvaInterativa = {
             "where",
             "which",
             "who"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.5",
@@ -71,7 +75,8 @@ const prova: ProvaInterativa = {
             "where",
             "when",
             "which"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.6",
@@ -82,7 +87,8 @@ const prova: ProvaInterativa = {
             "where",
             "when",
             "which"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.7",
@@ -93,7 +99,8 @@ const prova: ProvaInterativa = {
             "which",
             "where",
             "when"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.8",
@@ -104,7 +111,8 @@ const prova: ProvaInterativa = {
             "where",
             "when",
             "which"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.9",
@@ -115,7 +123,8 @@ const prova: ProvaInterativa = {
             "when",
             "where",
             "which"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.10",
@@ -126,7 +135,8 @@ const prova: ProvaInterativa = {
             "where",
             "when",
             "which"
-          ]
+          ],
+          "pontos": 5.26
         }
       ]
     },
@@ -136,42 +146,50 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "2.1",
           "tipo": "texto",
-          "enunciado": "What are you doing here? **You shouldn’t** have left the house without my permission."
+          "enunciado": "What are you doing here? **You shouldn’t** have left the house without my permission.",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
-          "enunciado": "As a teacher, **she needs to make sure** that all students get good grades on the SAT."
+          "enunciado": "As a teacher, **she needs to make sure** that all students get good grades on the SAT.",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
-          "enunciado": "**You didn’t have to** give her all your money. She could have worked to make some."
+          "enunciado": "**You didn’t have to** give her all your money. She could have worked to make some.",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
-          "enunciado": "**Is it my obligation** to know how many people are coming to the party?"
+          "enunciado": "**Is it my obligation** to know how many people are coming to the party?",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.5",
           "tipo": "texto",
-          "enunciado": "**Kids shouldn’t** be in charge of such a delicate situation."
+          "enunciado": "**Kids shouldn’t** be in charge of such a delicate situation.",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.6",
           "tipo": "texto",
-          "enunciado": "**I thought you were responsible for** making this all happen without any supervision."
+          "enunciado": "**I thought you were responsible for** making this all happen without any supervision.",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.7",
           "tipo": "texto",
-          "enunciado": "**Shouldn’t you** be driving our kids to school? I think they’re already late."
+          "enunciado": "**Shouldn’t you** be driving our kids to school? I think they’re already late.",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.8",
           "tipo": "texto",
-          "enunciado": "Kids **shouldn’t** be left unsupervised."
+          "enunciado": "Kids **shouldn’t** be left unsupervised.",
+          "pontos": 5.26
         }
       ]
     },
@@ -182,6 +200,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "You’re considering running for mayor. Write electors a letter telling them why they should vote for you, and explaining your plans for the city if you are elected.",
+          "pontos": 5.32,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

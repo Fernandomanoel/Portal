@@ -30,7 +30,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2",
@@ -40,7 +40,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3",
@@ -50,7 +50,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "4",
@@ -60,7 +60,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "5",
@@ -70,7 +70,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "6",
@@ -80,7 +80,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "7",
@@ -90,7 +90,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "8",
@@ -100,7 +100,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "9",
@@ -110,7 +110,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "10",
@@ -120,7 +120,7 @@ const prova: ProvaInterativa = {
             "must",
             "mustn't"
           ],
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -135,31 +135,31 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "lacunas",
           "enunciado": "How many mistakes did you ________ on the test?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2",
           "tipo": "lacunas",
           "enunciado": "What did you ________ with your credit card?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3",
           "tipo": "lacunas",
           "enunciado": "Don't forget to ________ your homework for next class!",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "4",
           "tipo": "lacunas",
           "enunciado": "That teller is ________ a loan now.",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "5",
           "tipo": "lacunas",
           "enunciado": "She is not thinking about ________ chocolate cake on my birthday.",
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -182,7 +182,7 @@ const prova: ProvaInterativa = {
             "nobody",
             "everybody"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2",
@@ -194,7 +194,7 @@ const prova: ProvaInterativa = {
             "nobody",
             "everybody"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "3",
@@ -206,7 +206,7 @@ const prova: ProvaInterativa = {
             "nobody",
             "everybody"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "4",
@@ -218,7 +218,7 @@ const prova: ProvaInterativa = {
             "nobody",
             "everybody"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "5",
@@ -230,7 +230,7 @@ const prova: ProvaInterativa = {
             "nobody",
             "everybody"
           ],
-          "pontos": 1
+          "pontos": 1.43
         }
       ]
     },
@@ -249,7 +249,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Write about a movie you watched and liked. What was it about? When did you watch it? Where did you watch it? Why did you like it?",
-          "pontos": 5,
+          "pontos": 7.15,
           "linhas": 8,
           "placeholder": "Write about the movie here…"
         }

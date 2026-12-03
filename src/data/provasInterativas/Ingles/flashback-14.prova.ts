@@ -22,31 +22,31 @@ const prova: ProvaInterativa = {
           "rotulo": "1.1",
           "tipo": "lacunas",
           "enunciado": "Are you going to answer the phone?\n________________________ after ________________________",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.2",
           "tipo": "lacunas",
           "enunciado": "I'd like to listen to music now.\n________________________ instead of ________________________",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.3",
           "tipo": "lacunas",
           "enunciado": "Can we eat lobster?\n________________________ before ________________________",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.4",
           "tipo": "lacunas",
           "enunciado": "Will you explain it again?\n________________________ after ________________________",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.5",
           "tipo": "lacunas",
           "enunciado": "Why don't we order the Caesar salad?\n________________________ instead of ________________________",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -57,31 +57,31 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "texto",
           "enunciado": "Yes, you can make a call from there.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
           "enunciado": "Yes, that's my profession! Who gave you this information?",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
           "enunciado": "Yes, I am the new supervisor.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
           "enunciado": "Yes, because she is on a diet.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "2.5",
           "tipo": "texto",
           "enunciado": "No, it is not mine. Mine is in my purse.",
-          "pontos": 3
+          "pontos": 4.29
         }
       ]
     },
@@ -92,31 +92,31 @@ const prova: ProvaInterativa = {
           "rotulo": "3.1",
           "tipo": "texto",
           "enunciado": "She doesn't want to see the wine list. (I)",
-          "pontos": 4
+          "pontos": 5.71
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
           "enunciado": "He ordered seafood. (she)",
-          "pontos": 4
+          "pontos": 5.71
         },
         {
           "rotulo": "3.3",
           "tipo": "texto",
           "enunciado": "They can't eat fried eggs. (we)",
-          "pontos": 4
+          "pontos": 5.71
         },
         {
           "rotulo": "3.4",
           "tipo": "texto",
           "enunciado": "She mustn't listen to his conversation. (he)",
-          "pontos": 4
+          "pontos": 5.71
         },
         {
           "rotulo": "3.5",
           "tipo": "texto",
           "enunciado": "He is looking for my cellular phone. (we)",
-          "pontos": 4
+          "pontos": 5.71
         }
       ]
     },
@@ -133,7 +133,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Write about eating habits considering the questions below:",
-          "pontos": 10,
+          "pontos": 14.3,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

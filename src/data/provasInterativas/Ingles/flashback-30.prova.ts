@@ -29,56 +29,56 @@ const prova: ProvaInterativa = {
           "tipo": "texto",
           "enunciado": "Does Mr. Clarkson come here every day?",
           "complemento": "Can you tell me...?",
-          "pontos": 30
+          "pontos": 5.61
         },
         {
           "rotulo": "1.2",
           "tipo": "texto",
           "enunciado": "Will the patient recover in the next few months?",
           "complemento": "Do you have any idea...?",
-          "pontos": 30
+          "pontos": 5.61
         },
         {
           "rotulo": "1.3",
           "tipo": "texto",
           "enunciado": "Have you been sleeping late recently?",
           "complemento": "Can you tell me...?",
-          "pontos": 30
+          "pontos": 5.61
         },
         {
           "rotulo": "1.4",
           "tipo": "texto",
           "enunciado": "Has Anna visited Japan recently?",
           "complemento": "Do you know...?",
-          "pontos": 30
+          "pontos": 5.61
         },
         {
           "rotulo": "1.5",
           "tipo": "texto",
           "enunciado": "Are the cooks preparing our lunch right now?",
           "complemento": "Do you know...?",
-          "pontos": 30
+          "pontos": 5.61
         },
         {
           "rotulo": "1.6",
           "tipo": "texto",
           "enunciado": "What time is it?",
           "complemento": "Do you have any idea...?",
-          "pontos": 30
+          "pontos": 5.61
         },
         {
           "rotulo": "1.7",
           "tipo": "texto",
           "enunciado": "Should we leave our personal belongings at the front desk?",
           "complemento": "Can you tell me...?",
-          "pontos": 30
+          "pontos": 5.61
         },
         {
           "rotulo": "1.7",
           "tipo": "texto",
           "enunciado": "Is the boarding going to be delayed?",
           "complemento": "Do you know...?",
-          "pontos": 30
+          "pontos": 5.61
         }
       ]
     },
@@ -100,49 +100,49 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "lacunas",
           "enunciado": "Mike only uses ______________ materials in his paintings. He only wants the best.",
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "2.2",
           "tipo": "lacunas",
           "enunciado": "After they regenerated the city center, many ______________ stores were inaugurated.",
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "2.3",
           "tipo": "lacunas",
           "enunciado": "Boy scouts have to wear ______________ uniforms, a neutral color.",
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "2.4",
           "tipo": "lacunas",
           "enunciado": "Boy scouts have to wear ______________ uniforms, a neutral color.",
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "2.5",
           "tipo": "lacunas",
           "enunciado": "In tropical countries, it is impossible to wear ______________ shirts because of the heat.",
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "2.6",
           "tipo": "lacunas",
           "enunciado": "Pelé is the most ______________ sportsperson in the world.",
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "2.7",
           "tipo": "lacunas",
           "enunciado": "When preparing for the SAT, students need to keep ______________ notes all the time.",
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "2.8",
           "tipo": "lacunas",
           "enunciado": "Choosing corrupt governors shows how ______________ voters are",
-          "pontos": 20
+          "pontos": 3.74
         }
       ]
     },
@@ -160,7 +160,7 @@ const prova: ProvaInterativa = {
             "rather",
             "highly"
           ],
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "3.2",
@@ -170,7 +170,7 @@ const prova: ProvaInterativa = {
             "pretty",
             "absolutely"
           ],
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "3.3",
@@ -180,7 +180,7 @@ const prova: ProvaInterativa = {
             "completely",
             "extremely"
           ],
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "3.4",
@@ -190,7 +190,7 @@ const prova: ProvaInterativa = {
             "completely",
             "highly"
           ],
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "3.5",
@@ -200,7 +200,7 @@ const prova: ProvaInterativa = {
             "totally",
             "absolutely"
           ],
-          "pontos": 20
+          "pontos": 3.74
         },
         {
           "rotulo": "3.6",
@@ -210,7 +210,7 @@ const prova: ProvaInterativa = {
             "fairly",
             "rather"
           ],
-          "pontos": 20
+          "pontos": 3.74
         }
       ]
     },
@@ -228,7 +228,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 2.76,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

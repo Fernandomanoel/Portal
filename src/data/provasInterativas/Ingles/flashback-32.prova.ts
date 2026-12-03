@@ -36,7 +36,7 @@ const prova: ProvaInterativa = {
             "must have done",
             "could have do"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.2",
@@ -47,7 +47,7 @@ const prova: ProvaInterativa = {
             "can't have been",
             "must have been"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.3",
@@ -58,7 +58,7 @@ const prova: ProvaInterativa = {
             "shouldn't tell",
             "couldn't tell"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.4",
@@ -69,7 +69,7 @@ const prova: ProvaInterativa = {
             "couldn't have travelled",
             "might have travelled"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.5",
@@ -80,7 +80,7 @@ const prova: ProvaInterativa = {
             "could've closed",
             "can't close"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.6",
@@ -91,7 +91,7 @@ const prova: ProvaInterativa = {
             "must've gotten",
             "should've gotten"
           ],
-          "pontos": 50
+          "pontos": 7.14
         },
         {
           "rotulo": "1.7",
@@ -102,7 +102,7 @@ const prova: ProvaInterativa = {
             "can't be stuck",
             "could've been stuck"
           ],
-          "pontos": 50
+          "pontos": 7.14
         },
         {
           "rotulo": "1.8",
@@ -113,7 +113,7 @@ const prova: ProvaInterativa = {
             "shouldn't have been",
             "can't be"
           ],
-          "pontos": 50
+          "pontos": 7.14
         }
       ]
     },
@@ -133,25 +133,25 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "texto",
           "enunciado": "Would / you / mind / if / I / talk / John / now",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
           "enunciado": "Could / you / stop / talk / in / corridor / please",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
           "enunciado": "Would / you / be / kind / to / open / back / windows",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
           "enunciado": "Would / you / mind / cook / something / for / us",
-          "pontos": 40
+          "pontos": 5.71
         }
       ]
     },
@@ -169,25 +169,25 @@ const prova: ProvaInterativa = {
           "rotulo": "3.1",
           "tipo": "texto",
           "enunciado": "I /not talk / Lisa / yesterday [Simple Past]",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
           "enunciado": "They / be / married / 1980 [Present Perfect]",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "3.3",
           "tipo": "texto",
           "enunciado": "I / get / my dog / two years [Simple Past]",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.4",
           "tipo": "texto",
           "enunciado": "it / rain / all day [Present Perfect]",
-          "pontos": 40
+          "pontos": 5.71
         }
       ]
     },
@@ -205,7 +205,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 14.29,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

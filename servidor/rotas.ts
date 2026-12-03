@@ -17,6 +17,7 @@ import { conferirItem } from "../src/lib/correcaoProva.js";
 import { planejarAtualizacao } from "./atualizarTurmas.js";
 import { caminhoFaga, idFagaValido, lerFaga, listarFagas, sanearFaga } from "./fagas.js";
 import { caminhoTurma, corpoDeFagaDoAluno, idTurmaValido, lerTurma, listarTurmas, sanearTurma, type DadosTurma } from "./turmas.js";
+import { todasAsQuestoesEscrita } from "../src/types/quiz.js";
 import { acharProva, corrigir, semGabarito, tipoDe, valoresDoItem, validarRespostas } from "./provas.js";
 import {
   COOKIE_CURSO_INGLES,
@@ -698,8 +699,26 @@ async function lancarNota(requisicao: Request, id: string, professor: Professor,
   }
   const comentario = typeof corpo?.comentario === "string" ? corpo.comentario.trim().slice(0, 2000) : undefined;
 
+  // Prova escrita: o professor também manda os pontos de cada questão (opcional); cada um vai de 0 até o valor da questão.
+  let pontosQuestoes: (number | null)[] | undefined;
+  const enviados = (corpo as { pontosQuestoes?: unknown } | null)?.pontosQuestoes;
+  if (enviados !== undefined) {
+    const prova = envio.tipoProva === "escrita" ? await acharProva(envio.provaId) : null;
+    if (!prova || prova.tipo !== "escrita") return erro(422, "VALIDATION_ERROR", "Só a prova escrita tem pontos por questão.");
+    const questoes = todasAsQuestoesEscrita(prova);
+    if (!Array.isArray(enviados) || enviados.length !== questoes.length) return erro(422, "VALIDATION_ERROR", "Os pontos não batem com as questões da prova.");
+    pontosQuestoes = [];
+    for (let i = 0; i < questoes.length; i += 1) {
+      const v = enviados[i];
+      if (v === null) pontosQuestoes.push(null);
+      else if (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= (questoes[i].pontos ?? 0) + 0.005) pontosQuestoes.push(Math.round(v * 100) / 100);
+      else return erro(422, "VALIDATION_ERROR", `Os pontos da questão ${i + 1} precisam ir de 0 até o valor dela.`);
+    }
+  }
+
   const atualizado: Envio = {
     ...envio,
+    ...(pontosQuestoes ? { pontosQuestoes } : {}),
     nota,
     comentario: comentario || undefined,
     corrigidaEm: new Date().toISOString(),

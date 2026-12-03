@@ -28,31 +28,31 @@ const prova: ProvaInterativa = {
           "rotulo": "1.1",
           "tipo": "lacunas",
           "enunciado": "I studied ______________________ yesterday. I don’t need to study today.",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "1.2",
           "tipo": "lacunas",
           "enunciado": "They wanted to play __________________________ with Norma and Bob.",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "1.3",
           "tipo": "lacunas",
           "enunciado": "Did you eat ______________________________ before lunch?",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "1.4",
           "tipo": "lacunas",
           "enunciado": "I liked almost ____________________ at the store. I only liked the T-shirts.",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "1.5",
           "tipo": "lacunas",
           "enunciado": "They didn’t wash __________________________ when they arrived home.",
-          "pontos": 1
+          "pontos": 2.27
         }
       ]
     },
@@ -67,31 +67,31 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "lacunas",
           "enunciado": "I ______ go to the park on Sundays.",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "2.2",
           "tipo": "lacunas",
           "enunciado": "She didn’t come ______.",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "2.3",
           "tipo": "lacunas",
           "enunciado": "He ______ didn’t sleep.",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "2.4",
           "tipo": "lacunas",
           "enunciado": "I didn’t eat ______.",
-          "pontos": 2
+          "pontos": 4.55
         },
         {
           "rotulo": "2.5",
           "tipo": "lacunas",
           "enunciado": "Do you ______ play soccer every week?",
-          "pontos": 2
+          "pontos": 4.55
         }
       ]
     },
@@ -107,7 +107,7 @@ const prova: ProvaInterativa = {
             "Who goes to the theater with Donna last night?",
             "Who to go to the theater with Donna yesterday at night?"
           ],
-          "pontos": 5
+          "pontos": 11.36
         },
         {
           "rotulo": "3.2",
@@ -118,7 +118,7 @@ const prova: ProvaInterativa = {
             "I liked living at Oxford Avenue",
             "I liked living in Oxford Avenue."
           ],
-          "pontos": 5
+          "pontos": 11.36
         },
         {
           "rotulo": "3.3",
@@ -129,7 +129,7 @@ const prova: ProvaInterativa = {
             "The girls didn't catch a cold.",
             "The girls didn't have a headache."
           ],
-          "pontos": 5
+          "pontos": 11.36
         },
         {
           "rotulo": "3.4",
@@ -140,7 +140,7 @@ const prova: ProvaInterativa = {
             "These boys are very healthy.",
             "These boys are very sick."
           ],
-          "pontos": 5
+          "pontos": 11.36
         },
         {
           "rotulo": "3.5",
@@ -151,7 +151,7 @@ const prova: ProvaInterativa = {
             "Who came from Canada on Christmas?",
             "Who came from Canada on Thanksgiving?"
           ],
-          "pontos": 5
+          "pontos": 11.34
         }
       ]
     }

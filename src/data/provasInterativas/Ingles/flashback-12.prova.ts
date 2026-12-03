@@ -22,61 +22,61 @@ const prova: ProvaInterativa = {
           "rotulo": "1.1",
           "tipo": "lacunas",
           "enunciado": "I (run) __________ this weekend.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.2",
           "tipo": "lacunas",
           "enunciado": "They (take a walk) __________ in the park.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.3",
           "tipo": "lacunas",
           "enunciado": "Your fiancé (give) __________ you a ring.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.4",
           "tipo": "lacunas",
           "enunciado": "The receptionist (answer) __________ , because she is busy now.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.5",
           "tipo": "lacunas",
           "enunciado": "I (save) __________ money to buy a new house.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.6",
           "tipo": "lacunas",
           "enunciado": "He (go jogging) __________ because he has a backache.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.7",
           "tipo": "lacunas",
           "enunciado": "You have to decide if you (use) __________ your spare tire.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.8",
           "tipo": "lacunas",
           "enunciado": "The telephone (ring) __________. It's not working properly.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.9",
           "tipo": "lacunas",
           "enunciado": "__________ you (prepare) dinner for Norma?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.10",
           "tipo": "lacunas",
           "enunciado": "__________ they (get married) anymore?",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -87,25 +87,25 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "texto",
           "enunciado": "the weather today / as... as... / yesterday",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
           "enunciado": "Mary / as much as / Norma",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
           "enunciado": "shoes / in Los Angeles / expensive (superlative form)",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
           "enunciado": "this restaurant / spicy (superlative form) / food",
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -122,7 +122,7 @@ const prova: ProvaInterativa = {
             "will, will",
             "would, would"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.2",
@@ -133,7 +133,7 @@ const prova: ProvaInterativa = {
             "wear",
             "wore"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.3",
@@ -145,7 +145,7 @@ const prova: ProvaInterativa = {
             "would, the worse",
             "will, the worst"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.4",
@@ -156,7 +156,7 @@ const prova: ProvaInterativa = {
             "would",
             "would like"
           ],
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -167,7 +167,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Describe the rooms of your house. Use the words you learned so far.",
-          "pontos": 4,
+          "pontos": 5.72,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

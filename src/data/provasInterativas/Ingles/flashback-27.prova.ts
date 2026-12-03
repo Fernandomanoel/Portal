@@ -31,7 +31,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         },
         {
           "rotulo": "1.2",
@@ -43,7 +43,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         },
         {
           "rotulo": "1.3",
@@ -55,7 +55,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         },
         {
           "rotulo": "1.4",
@@ -67,7 +67,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         },
         {
           "rotulo": "1.5",
@@ -79,7 +79,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         },
         {
           "rotulo": "1.6",
@@ -91,7 +91,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         },
         {
           "rotulo": "1.7",
@@ -103,7 +103,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         },
         {
           "rotulo": "1.8",
@@ -115,7 +115,7 @@ const prova: ProvaInterativa = {
             "career",
             "employment"
           ],
-          "pontos": 38
+          "pontos": 6.24
         }
       ]
     },
@@ -137,7 +137,7 @@ const prova: ProvaInterativa = {
           ],
           "varias": true,
           "complemento": "Marcar tudo o que for aplicável.",
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "2.2",
@@ -151,7 +151,7 @@ const prova: ProvaInterativa = {
           ],
           "varias": true,
           "complemento": "Marcar tudo o que for aplicável.",
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "2.3",
@@ -165,7 +165,7 @@ const prova: ProvaInterativa = {
           ],
           "varias": true,
           "complemento": "Marcar tudo o que for aplicável.",
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "2.4",
@@ -179,7 +179,7 @@ const prova: ProvaInterativa = {
           ],
           "varias": true,
           "complemento": "Marcar tudo o que for aplicável.",
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "2.5",
@@ -193,7 +193,7 @@ const prova: ProvaInterativa = {
           ],
           "varias": true,
           "complemento": "Marcar tudo o que for aplicável.",
-          "pontos": 30
+          "pontos": 4.92
         }
       ]
     },
@@ -212,7 +212,7 @@ const prova: ProvaInterativa = {
             "tail",
             "head"
           ],
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "3.2",
@@ -223,7 +223,7 @@ const prova: ProvaInterativa = {
             "no",
             "one"
           ],
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "3.3",
@@ -234,7 +234,7 @@ const prova: ProvaInterativa = {
             "ahead",
             "on"
           ],
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "3.4",
@@ -245,7 +245,7 @@ const prova: ProvaInterativa = {
             "go",
             "went"
           ],
-          "pontos": 30
+          "pontos": 4.92
         },
         {
           "rotulo": "3.5",
@@ -256,7 +256,7 @@ const prova: ProvaInterativa = {
             "up",
             "better"
           ],
-          "pontos": 30
+          "pontos": 4.92
         }
       ]
     },
@@ -270,7 +270,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 0.88,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

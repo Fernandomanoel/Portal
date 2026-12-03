@@ -30,7 +30,8 @@ const prova: ProvaInterativa = {
             "most comfortable",
             "comfortabler than",
             "comfortablest"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.2",
@@ -41,7 +42,8 @@ const prova: ProvaInterativa = {
             "faster / safer than",
             "more fast / most safe",
             "faster / than safer"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.3",
@@ -52,7 +54,8 @@ const prova: ProvaInterativa = {
             "the expensiviest",
             "more expensive",
             "expensiver"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.4",
@@ -63,7 +66,8 @@ const prova: ProvaInterativa = {
             "more / than",
             "as much / than",
             "as many / than"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.5",
@@ -74,7 +78,8 @@ const prova: ProvaInterativa = {
             "younger than",
             "youngest than",
             "the younger"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.6",
@@ -85,7 +90,8 @@ const prova: ProvaInterativa = {
             "the difficultest",
             "as difficult as",
             "as difficult than"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.7",
@@ -96,7 +102,8 @@ const prova: ProvaInterativa = {
             "farest than",
             "farther than",
             "further than"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "1.8",
@@ -107,7 +114,8 @@ const prova: ProvaInterativa = {
             "the talentedest",
             "more talented than",
             "talentender than"
-          ]
+          ],
+          "pontos": 5.26
         }
       ]
     },
@@ -124,31 +132,36 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "texto",
           "enunciado": "The teachers have already corrected all tests.",
-          "complemento": "— All tests have..."
+          "complemento": "— All tests have...",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
           "enunciado": "The dentist pulled out my last wisdom tooth yesterday.",
-          "complemento": "— My last wisdom tooth was..."
+          "complemento": "— My last wisdom tooth was...",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
           "enunciado": "The village dwellers donated all the materials for the Johnsons after the Earthquake.",
-          "complemento": "— All the materials for the Johnsons were..."
+          "complemento": "— All the materials for the Johnsons were...",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
           "enunciado": "The workers will fix the ladder before dawn.",
-          "complemento": "— The ladder will be..."
+          "complemento": "— The ladder will be...",
+          "pontos": 5.26
         },
         {
           "rotulo": "2.5",
           "tipo": "texto",
           "enunciado": "They have made the life of taxpayers even more difficult.",
-          "complemento": "— The life of taxpayers have been..."
+          "complemento": "— The life of taxpayers have been...",
+          "pontos": 5.26
         }
       ]
     },
@@ -166,7 +179,8 @@ const prova: ProvaInterativa = {
             "horns",
             "tail",
             "head"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "3.2",
@@ -176,7 +190,8 @@ const prova: ProvaInterativa = {
             "two",
             "no",
             "one"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "3.3",
@@ -186,7 +201,8 @@ const prova: ProvaInterativa = {
             "light",
             "ahead",
             "on"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "3.4",
@@ -196,7 +212,8 @@ const prova: ProvaInterativa = {
             "going",
             "go",
             "went"
-          ]
+          ],
+          "pontos": 5.26
         },
         {
           "rotulo": "3.5",
@@ -206,7 +223,8 @@ const prova: ProvaInterativa = {
             "under",
             "up",
             "better"
-          ]
+          ],
+          "pontos": 5.26
         }
       ]
     },
@@ -220,7 +238,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 5.32,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

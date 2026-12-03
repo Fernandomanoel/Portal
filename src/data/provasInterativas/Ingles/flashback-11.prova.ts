@@ -28,7 +28,7 @@ const prova: ProvaInterativa = {
             "could",
             "couldn't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.2",
@@ -40,7 +40,7 @@ const prova: ProvaInterativa = {
             "could",
             "couldn't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.3",
@@ -52,7 +52,7 @@ const prova: ProvaInterativa = {
             "could",
             "couldn't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.4",
@@ -64,7 +64,7 @@ const prova: ProvaInterativa = {
             "could",
             "couldn't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "1.5",
@@ -76,7 +76,7 @@ const prova: ProvaInterativa = {
             "could",
             "couldn't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -92,31 +92,31 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "lacunas",
           "enunciado": "______________ aren't small. (the shoes of those women)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.2",
           "tipo": "lacunas",
           "enunciado": "We bought ______________ here. (the clothes of my brother)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.3",
           "tipo": "lacunas",
           "enunciado": "______________ is hot all year. (the weather of Mexico)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.4",
           "tipo": "lacunas",
           "enunciado": "I stayed at ______________ on our last vacation. (the house of my uncle and of my aunt)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2.5",
           "tipo": "lacunas",
           "enunciado": "Did you put ______________ in the closet? (the hangers of your friend)",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -127,31 +127,31 @@ const prova: ProvaInterativa = {
           "rotulo": "3.1",
           "tipo": "lacunas",
           "enunciado": "This course is ______________ than the Portuguese course. (interesting)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.2",
           "tipo": "lacunas",
           "enunciado": "They aren't ______________ than their uncle. (famous)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.3",
           "tipo": "lacunas",
           "enunciado": "It's ______________ to get up early when it's hot. (easy)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.4",
           "tipo": "lacunas",
           "enunciado": "Are you feeling ______________ today? (good)",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3.5",
           "tipo": "lacunas",
           "enunciado": "These flip-flops are ______________ those ones. (beautiful)",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -170,7 +170,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Write a paragraph about “going window-shopping”.",
-          "pontos": 10,
+          "pontos": 14.3,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

@@ -33,61 +33,61 @@ const prova: ProvaInterativa = {
           "rotulo": "1.1",
           "tipo": "texto",
           "enunciado": "O garçom é loiro e alto.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.2",
           "tipo": "texto",
           "enunciado": "A comida está pronta?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.3",
           "tipo": "texto",
           "enunciado": "Nós somos os novos cozinheiros.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.4",
           "tipo": "texto",
           "enunciado": "Não é no dia primeiro.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.5",
           "tipo": "texto",
           "enunciado": "Vocês estão no mesmo quarto?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.6",
           "tipo": "texto",
           "enunciado": "Ela parte do Canadá em outubro.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.7",
           "tipo": "texto",
           "enunciado": "Você tranca a casa depois das nove horas?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.8",
           "tipo": "texto",
           "enunciado": "Ela não quer ficar no quarto conosco.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.9",
           "tipo": "texto",
           "enunciado": "O cozinheiro sempre chega a tempo.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "1.10",
           "tipo": "texto",
           "enunciado": "Você termina os exercícios de inglês em casa?",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -107,35 +107,35 @@ const prova: ProvaInterativa = {
           "tipo": "texto",
           "enunciado": "Why do you stay home on the weekends",
           "complemento": "Because...",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
           "enunciado": "Why does Phillip want to leave?",
           "complemento": "I don’t know why...",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
           "enunciado": "Why do you lock your house?",
           "complemento": "Because...",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
           "enunciado": "Why do Bob and Norma want to wash the car?",
           "complemento": "I don’t know why...",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2.5",
           "tipo": "texto",
           "enunciado": "Why do you eat out on Saturdays?",
           "complemento": "Because...",
-          "pontos": 1
+          "pontos": 1.43
         }
       ]
     },
@@ -156,7 +156,7 @@ const prova: ProvaInterativa = {
             "He wants to stay here with them",
             "He wants to stay here with her"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.2",
@@ -167,7 +167,7 @@ const prova: ProvaInterativa = {
             "They don't need to talk to him",
             "She don't need to talk to he"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.3",
@@ -178,7 +178,7 @@ const prova: ProvaInterativa = {
             "He arrives with us in the morning",
             "She arrives with him in the morning"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.4",
@@ -189,7 +189,7 @@ const prova: ProvaInterativa = {
             "Finish them before five o'clock",
             "Finish me before five o'clock"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.5",
@@ -200,7 +200,7 @@ const prova: ProvaInterativa = {
             "Does he want to take him to the restaurant?",
             "Does you want to take me to the restaurant?"
           ],
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -226,7 +226,7 @@ const prova: ProvaInterativa = {
             "any",
             "no"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2",
@@ -237,7 +237,7 @@ const prova: ProvaInterativa = {
             "any",
             "no"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "3",
@@ -249,7 +249,7 @@ const prova: ProvaInterativa = {
             "no"
           ],
           "complemento": "She has apartments on the second floor.",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "4",
@@ -260,7 +260,7 @@ const prova: ProvaInterativa = {
             "any",
             "no"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "5",
@@ -271,7 +271,7 @@ const prova: ProvaInterativa = {
             "any",
             "no"
           ],
-          "pontos": 1
+          "pontos": 1.43
         }
       ]
     }

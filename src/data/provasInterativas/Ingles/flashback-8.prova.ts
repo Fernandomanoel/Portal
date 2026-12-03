@@ -22,61 +22,61 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "texto",
           "enunciado": "Eu terminei de digitar a mensagem também.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2",
           "tipo": "texto",
           "enunciado": "Como vão as coisas com seu novo vizinho?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3",
           "tipo": "texto",
           "enunciado": "O policial dormiu até às duas horas.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "4",
           "tipo": "texto",
           "enunciado": "O computador também está desligado?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "5",
           "tipo": "texto",
           "enunciado": "Começou a nevar há três semanas.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "6",
           "tipo": "texto",
           "enunciado": "Ela tem que escrever para Norma até sábado.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "7",
           "tipo": "texto",
           "enunciado": "Eles estão planejando vir na primavera?",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "8",
           "tipo": "texto",
           "enunciado": "Ela não está terminando de imprimir o arquivo.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "9",
           "tipo": "texto",
           "enunciado": "Eu comecei a digitar minha tarefa ontem.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "10",
           "tipo": "texto",
           "enunciado": "Nós também lemos a mensagem no computador.",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -93,7 +93,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "2",
@@ -105,7 +105,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "3",
@@ -117,7 +117,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "4",
@@ -129,7 +129,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "5",
@@ -141,7 +141,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "6",
@@ -153,7 +153,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "7",
@@ -165,7 +165,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "8",
@@ -177,7 +177,7 @@ const prova: ProvaInterativa = {
             "Little.",
             "A little."
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "9",
@@ -189,7 +189,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "10",
@@ -201,7 +201,7 @@ const prova: ProvaInterativa = {
             "little",
             "a little"
           ],
-          "pontos": 1
+          "pontos": 1.43
         }
       ]
     },
@@ -215,31 +215,31 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "texto",
           "enunciado": "What are your plans for the weekend?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2",
           "tipo": "texto",
           "enunciado": "What time do you like to get up on weekends?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3",
           "tipo": "texto",
           "enunciado": "How often do you visit your friends and relatives?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "4",
           "tipo": "texto",
           "enunciado": "What is your favorite season of the year? Why?",
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "5",
           "tipo": "texto",
           "enunciado": "What is the first thing you do after you switch your computer on?",
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     }

@@ -35,7 +35,7 @@ const prova: ProvaInterativa = {
             "some of, no",
             "some of, any"
           ],
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "1.2",
@@ -46,7 +46,7 @@ const prova: ProvaInterativa = {
             "no",
             "none of"
           ],
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "1.3",
@@ -57,7 +57,7 @@ const prova: ProvaInterativa = {
             "any of",
             "none of"
           ],
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "1.4",
@@ -68,7 +68,7 @@ const prova: ProvaInterativa = {
             "no",
             "none of"
           ],
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "1.5",
@@ -79,7 +79,7 @@ const prova: ProvaInterativa = {
             "some of, some",
             "some of, any"
           ],
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "1.6",
@@ -90,7 +90,7 @@ const prova: ProvaInterativa = {
             "any of",
             "none of"
           ],
-          "pontos": 2
+          "pontos": 2.9
         }
       ]
     },
@@ -106,37 +106,37 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "lacunas",
           "enunciado": "____________________________________ departments are on sale.",
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "2.2",
           "tipo": "lacunas",
           "enunciado": "Did the cashier understand _______________________ the customer said?",
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "2.3",
           "tipo": "lacunas",
           "enunciado": "They spoke with the foreigners ____________________________ morning.",
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "2.4",
           "tipo": "lacunas",
           "enunciado": "The saleswoman sold ______________________________ in the evening.",
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "2.5",
           "tipo": "lacunas",
           "enunciado": "The women ate __________________________________ pizza.",
-          "pontos": 2
+          "pontos": 2.9
         },
         {
           "rotulo": "2.6",
           "tipo": "lacunas",
           "enunciado": "I took ___________________________________ salesmen to the Customer Service Department.",
-          "pontos": 2
+          "pontos": 2.9
         }
       ]
     },
@@ -152,7 +152,7 @@ const prova: ProvaInterativa = {
             "The foreigner took all the aspirins. He is in the hospital now.",
             "The foreigner took all of the aspirins. He is in the hospital now."
           ],
-          "pontos": 3
+          "pontos": 4.35
         },
         {
           "rotulo": "3.2",
@@ -163,7 +163,7 @@ const prova: ProvaInterativa = {
             "Any of these people stayed at the cottage.",
             "None of these people stayed at the cottage."
           ],
-          "pontos": 3
+          "pontos": 4.35
         },
         {
           "rotulo": "3.3",
@@ -174,25 +174,25 @@ const prova: ProvaInterativa = {
             "Some of their products are under warranty.",
             "All their products are under warranty"
           ],
-          "pontos": 3
+          "pontos": 4.35
         },
         {
           "rotulo": "4",
           "tipo": "texto",
           "enunciado": "Nenhuma destas enfermeiras trabalhou no fim de semana.",
-          "pontos": 3
+          "pontos": 4.35
         },
         {
           "rotulo": "5",
           "tipo": "texto",
           "enunciado": "A balconista vendeu cafeteiras o dia inteiro.",
-          "pontos": 3
+          "pontos": 4.35
         },
         {
           "rotulo": "6",
           "tipo": "texto",
           "enunciado": "As máquinas de lavar não estão mais em liquidação.",
-          "pontos": 3
+          "pontos": 4.35
         }
       ]
     },
@@ -206,31 +206,31 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "texto",
           "enunciado": "How often do you go to the beach?",
-          "pontos": 5
+          "pontos": 7.25
         },
         {
           "rotulo": "2",
           "tipo": "texto",
           "enunciado": "Do you know many foreigners? Where are they from?",
-          "pontos": 5
+          "pontos": 7.25
         },
         {
           "rotulo": "3",
           "tipo": "texto",
           "enunciado": "What do you do when one of your appliances is defective?",
-          "pontos": 5
+          "pontos": 7.25
         },
         {
           "rotulo": "4",
           "tipo": "texto",
           "enunciado": "Is it important to speak Spanish?",
-          "pontos": 5
+          "pontos": 7.25
         },
         {
           "rotulo": "5",
           "tipo": "texto",
           "enunciado": "Write something about your profession - what do you do, and if you like it.",
-          "pontos": 7,
+          "pontos": 10.1,
           "linhas": 4
         }
       ]

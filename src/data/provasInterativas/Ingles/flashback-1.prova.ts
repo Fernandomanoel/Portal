@@ -35,52 +35,62 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "1",
           "tipo": "lacunas",
-          "enunciado": "I _________________ English at school."
+          "enunciado": "I _________________ English at school.",
+          "pontos": 4.17
         },
         {
           "rotulo": "2",
           "tipo": "lacunas",
-          "enunciado": "I want to _________________ toast and honey for breakfast."
+          "enunciado": "I want to _________________ toast and honey for breakfast.",
+          "pontos": 4.17
         },
         {
           "rotulo": "3",
           "tipo": "lacunas",
-          "enunciado": "I _________________ _________________ (negative) breakfast with my parents."
+          "enunciado": "I _________________ _________________ (negative) breakfast with my parents.",
+          "pontos": 4.17
         },
         {
           "rotulo": "4",
           "tipo": "lacunas",
-          "enunciado": "I _________________ an Arabic teacher."
+          "enunciado": "I _________________ an Arabic teacher.",
+          "pontos": 4.17
         },
         {
           "rotulo": "5",
           "tipo": "lacunas",
-          "enunciado": "I _________________ _________________ (negative) to study biology."
+          "enunciado": "I _________________ _________________ (negative) to study biology.",
+          "pontos": 4.17
         },
         {
           "rotulo": "6",
           "tipo": "lacunas",
-          "enunciado": "I _________________ with my friends on weekends."
+          "enunciado": "I _________________ with my friends on weekends.",
+          "pontos": 4.17
         },
         {
           "rotulo": "7",
           "tipo": "lacunas",
-          "enunciado": "I _________________ my family very much."
+          "enunciado": "I _________________ my family very much.",
+          "pontos": 4.17
         },
         {
           "rotulo": "8",
           "tipo": "lacunas",
-          "enunciado": "I _________________ to eat eggs for breakfast."
+          "enunciado": "I _________________ to eat eggs for breakfast.",
+          "pontos": 4.17
         },
         {
           "rotulo": "9",
           "tipo": "lacunas",
-          "enunciado": "You _________________ my student at school."
+          "enunciado": "You _________________ my student at school.",
+          "pontos": 4.17
         },
         {
           "rotulo": "10",
           "tipo": "lacunas",
-          "enunciado": "I want to _________________ a cup of coffee."
+          "enunciado": "I want to _________________ a cup of coffee.",
+          "pontos": 4.17
         }
       ]
     },
@@ -94,27 +104,32 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "1",
           "tipo": "texto",
-          "enunciado": "What’s your name?"
+          "enunciado": "What’s your name?",
+          "pontos": 4.17
         },
         {
           "rotulo": "2",
           "tipo": "texto",
-          "enunciado": "How are you today?"
+          "enunciado": "How are you today?",
+          "pontos": 4.17
         },
         {
           "rotulo": "3",
           "tipo": "texto",
-          "enunciado": "What's your favorite school subject?"
+          "enunciado": "What's your favorite school subject?",
+          "pontos": 4.17
         },
         {
           "rotulo": "4",
           "tipo": "texto",
-          "enunciado": "How many brothers and sisters do you have?"
+          "enunciado": "How many brothers and sisters do you have?",
+          "pontos": 4.17
         },
         {
           "rotulo": "5",
           "tipo": "texto",
-          "enunciado": "What do you like to have for breakfast?"
+          "enunciado": "What do you like to have for breakfast?",
+          "pontos": 4.17
         }
       ]
     },
@@ -125,31 +140,36 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "lacunas",
           "enunciado": "______________ toast do you want?",
-          "complemento": "I don’t want toast, thanks."
+          "complemento": "I don’t want toast, thanks.",
+          "pontos": 4.17
         },
         {
           "rotulo": "2",
           "tipo": "lacunas",
           "enunciado": "______________ do you want for breakfast today?",
-          "complemento": "I want to eat bacon and eggs."
+          "complemento": "I want to eat bacon and eggs.",
+          "pontos": 4.17
         },
         {
           "rotulo": "3",
           "tipo": "lacunas",
           "enunciado": "______________ do you study English?",
-          "complemento": "On Saturdays."
+          "complemento": "On Saturdays.",
+          "pontos": 4.17
         },
         {
           "rotulo": "4",
           "tipo": "lacunas",
           "enunciado": "______________ cookies do you want?",
-          "complemento": "Five cookies, please."
+          "complemento": "Five cookies, please.",
+          "pontos": 4.17
         },
         {
           "rotulo": "5",
           "tipo": "lacunas",
           "enunciado": "______________ do you study English?",
-          "complemento": "I study English at school."
+          "complemento": "I study English at school.",
+          "pontos": 4.17
         }
       ]
     },
@@ -168,7 +188,8 @@ const prova: ProvaInterativa = {
           "imagem": {
             "url": "/provas/ingles/flashback-1-bandeiras.jpg",
             "alt": "Bandeiras do Canadá e dos Estados Unidos"
-          }
+          },
+          "pontos": 4.17
         },
         {
           "rotulo": "2",
@@ -177,7 +198,8 @@ const prova: ProvaInterativa = {
           "imagem": {
             "url": "/provas/ingles/flashback-1-pintura.jpg",
             "alt": "Pincéis e uma mulher pintando um quadro"
-          }
+          },
+          "pontos": 4.17
         },
         {
           "rotulo": "3",
@@ -186,7 +208,8 @@ const prova: ProvaInterativa = {
           "imagem": {
             "url": "/provas/ingles/flashback-1-quimica.jpg",
             "alt": "Mulher de máscara e óculos de proteção num laboratório de química"
-          }
+          },
+          "pontos": 4.17
         },
         {
           "rotulo": "4",
@@ -195,7 +218,8 @@ const prova: ProvaInterativa = {
           "imagem": {
             "url": "/provas/ingles/flashback-1-historia.jpg",
             "alt": "Bandeira americana antiga e a Declaração de Independência"
-          }
+          },
+          "pontos": 4.09
         }
       ]
     }

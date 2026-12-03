@@ -14,7 +14,7 @@ import { MensagemHistorico } from "./MensagemHistorico";
 import { MensagemResultado } from "./MensagemResultado";
 import { dataHora, duracao, hora, nota, situacaoDaNota, tamanhoLegivel } from "./formato";
 import { useProfessor } from "./ProfessorLayout";
-import { RespostasEscrita } from "./RespostasEscrita";
+import { CorrecaoEscrita } from "./CorrecaoEscrita";
 import estilos from "./ProfessorEnvioPage.module.css";
 
 type Estado =
@@ -77,6 +77,7 @@ interface DetalheProps {
 }
 
 function DetalheEnvio({ envio, prova, aoAtualizar, aoSessaoVencida }: DetalheProps) {
+  if (prova?.tipo === "escrita") return <DetalheEscrita envio={envio} prova={prova} aoAtualizar={aoAtualizar} aoSessaoVencida={aoSessaoVencida} />;
   return (
     <>
       <CabecalhoPagina titulo={envio.nomeAluno} texto={envio.provaTitulo} voltarPara={rotas.professor()} />
@@ -146,6 +147,36 @@ function DetalheEnvio({ envio, prova, aoAtualizar, aoSessaoVencida }: DetalhePro
   );
 }
 
+/** Prova escrita (Inglês): a prova ocupa a largura toda para corrigir com calma; nota e mensagens ficam ao lado. */
+function DetalheEscrita({ envio, prova, aoAtualizar, aoSessaoVencida }: DetalheProps & { prova: Extract<ProvaInterativa, { tipo: "escrita" }> }) {
+  return (
+    <>
+      <CabecalhoPagina titulo={envio.nomeAluno} texto={envio.provaTitulo} voltarPara={rotas.professor()} />
+      <dl className={estilos.resumo}>
+        <div>
+          <dt>Começou</dt>
+          <dd className="tabular">{dataHora(envio.iniciadaEm)}</dd>
+        </div>
+        <div>
+          <dt>Enviou</dt>
+          <dd className="tabular">{dataHora(envio.enviadaEm)}</dd>
+        </div>
+        <div>
+          <dt>Tempo de prova</dt>
+          <dd className="tabular">{duracao(envio.iniciadaEm, envio.enviadaEm)}</dd>
+        </div>
+      </dl>
+      <Saidas saidas={envio.saidas} />
+      <CorrecaoEscrita envio={envio} prova={prova} aoAtualizar={aoAtualizar} aoSessaoVencida={aoSessaoVencida} />
+      <p className={`${estilos.apagarEm} tabular`}>
+        <Icone nome="relogio" tamanho={16} />
+        Apagado sozinho em {new Date(envio.apagarEm).toLocaleDateString("pt-BR")}
+      </p>
+      <BotaoApagar envio={envio} aoSessaoVencida={aoSessaoVencida} />
+    </>
+  );
+}
+
 function Saidas({ saidas }: { saidas: SaidaProva[] }) {
   return (
     <section className={estilos.bloco} aria-labelledby="titulo-saidas">
@@ -185,9 +216,6 @@ function Respostas({ envio, prova }: { envio: Envio; prova: ProvaInterativa | nu
         Respostas
       </h2>
       {!prova && <p className={estilos.suave}>A prova saiu do portal depois do envio: as respostas aparecem sem o enunciado.</p>}
-      {prova?.tipo === "escrita" ? (
-        <RespostasEscrita prova={prova} respostas={envio.respostas} />
-      ) : (
       <ol className={estilos.respostas}>
         {envio.respostas.map((resposta, i) => {
           if (prova?.tipo === "descritiva") {
@@ -243,7 +271,7 @@ function Respostas({ envio, prova }: { envio: Envio; prova: ProvaInterativa | nu
             );
           }
 
-          const pergunta = prova && prova.tipo !== "pratica" ? prova.perguntas[i] : undefined;
+          const pergunta = prova && prova.tipo !== "pratica" && prova.tipo !== "escrita" ? prova.perguntas[i] : undefined;
 
           if (pergunta && pergunta.tipo === "dissertativa" && pergunta.verificacoes) {
             const texto = String(resposta ?? "");
@@ -313,7 +341,6 @@ function Respostas({ envio, prova }: { envio: Envio; prova: ProvaInterativa | nu
           );
         })}
       </ol>
-      )}
     </section>
   );
 }

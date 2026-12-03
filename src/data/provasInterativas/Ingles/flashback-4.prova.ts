@@ -35,7 +35,7 @@ const prova: ProvaInterativa = {
             "for",
             "by"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "b)",
@@ -46,7 +46,7 @@ const prova: ProvaInterativa = {
             "on, for",
             "in, at"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "c)",
@@ -57,7 +57,7 @@ const prova: ProvaInterativa = {
             "on, for",
             "in, at"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "d)",
@@ -68,7 +68,7 @@ const prova: ProvaInterativa = {
             "in",
             "at"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "e)",
@@ -79,7 +79,7 @@ const prova: ProvaInterativa = {
             "for, on",
             "at, to"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "f)",
@@ -90,7 +90,7 @@ const prova: ProvaInterativa = {
             "in",
             "at"
           ],
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "g)",
@@ -101,7 +101,7 @@ const prova: ProvaInterativa = {
             "for",
             "with"
           ],
-          "pontos": 1
+          "pontos": 1.43
         }
       ]
     },
@@ -118,31 +118,31 @@ const prova: ProvaInterativa = {
           "rotulo": "a)",
           "tipo": "lacunas",
           "enunciado": "______________________________ (she/live) on the farm with her parents?",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "b)",
           "tipo": "lacunas",
           "enunciado": "______________________________ (the tennis player/not like) to play on this court.",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "c)",
           "tipo": "lacunas",
           "enunciado": "______________________________ (that person/read) a lot at lunchtime.",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "d)",
           "tipo": "lacunas",
           "enunciado": "______________________________ (the people/not smoke) at the stadium.",
-          "pontos": 1
+          "pontos": 1.43
         },
         {
           "rotulo": "e)",
           "tipo": "lacunas",
           "enunciado": "______________________________ (the mailman/come) to your house on Saturday?",
-          "pontos": 1
+          "pontos": 1.43
         }
       ]
     },
@@ -158,7 +158,7 @@ const prova: ProvaInterativa = {
             "Does John go to the game?",
             "Why does John go to the game?"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.2",
@@ -169,7 +169,7 @@ const prova: ProvaInterativa = {
             "Does the mailman and does the baseball player need to take the bus?",
             "Do the mailman and the baseball player need to take the bus?"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.3",
@@ -180,7 +180,7 @@ const prova: ProvaInterativa = {
             "Do you like football?",
             "Do you want football?"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.4",
@@ -191,7 +191,7 @@ const prova: ProvaInterativa = {
             "“How much people live with you?”",
             "“What do people live with you?”"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3.5",
@@ -202,7 +202,7 @@ const prova: ProvaInterativa = {
             "“Do you always send emails to your relatives?”",
             "“How many emails do you send to your relatives?”"
           ],
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -218,31 +218,31 @@ const prova: ProvaInterativa = {
           "rotulo": "4.1",
           "tipo": "texto",
           "enunciado": "Postcards.",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "4.2",
           "tipo": "texto",
           "enunciado": "Cooler:",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "c)",
           "tipo": "texto",
           "enunciado": "To talk:",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "d)",
           "tipo": "texto",
           "enunciado": "Wine:",
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "e)",
           "tipo": "texto",
           "enunciado": "To read:",
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -253,49 +253,49 @@ const prova: ProvaInterativa = {
           "rotulo": "a)",
           "tipo": "texto",
           "enunciado": "I only need to say one thing for you.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "b)",
           "tipo": "texto",
           "enunciado": "The teacher talks English very well.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "c)",
           "tipo": "texto",
           "enunciado": "He wants to speak that he doesn’t have money.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "d)",
           "tipo": "texto",
           "enunciado": "His girlfriend doesn’t live by himself.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "e)",
           "tipo": "texto",
           "enunciado": "We have a lot of to do today.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "f)",
           "tipo": "texto",
           "enunciado": "The chicken eats all the food by herself.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "g)",
           "tipo": "texto",
           "enunciado": "My boyfriend and my brother doesn’t like football very much.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "h)",
           "tipo": "texto",
           "enunciado": "The players likes to talk to their parents.",
-          "pontos": 2
+          "pontos": 2.81
         }
       ]
     }

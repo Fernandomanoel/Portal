@@ -26,52 +26,62 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "1.1",
           "tipo": "lacunas",
-          "enunciado": "I can’t believe I forgot my documents ________ the drawer."
+          "enunciado": "I can’t believe I forgot my documents ________ the drawer.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.2",
           "tipo": "lacunas",
-          "enunciado": "Her car is the red one parked ________ to yours and mine."
+          "enunciado": "Her car is the red one parked ________ to yours and mine.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.3",
           "tipo": "lacunas",
-          "enunciado": "If you want to pass the exam, you should buckle ________ and study."
+          "enunciado": "If you want to pass the exam, you should buckle ________ and study.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.4",
           "tipo": "lacunas",
-          "enunciado": "Erik comes ________ a very traditional family, with strict moral values."
+          "enunciado": "Erik comes ________ a very traditional family, with strict moral values.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.5",
           "tipo": "lacunas",
-          "enunciado": "She walked ________ the room looking for her missing earring."
+          "enunciado": "She walked ________ the room looking for her missing earring.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.6",
           "tipo": "lacunas",
-          "enunciado": "Let’s call it a date? I’ll pick you up ________ 8 o'clock then."
+          "enunciado": "Let’s call it a date? I’ll pick you up ________ 8 o'clock then.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.7",
           "tipo": "lacunas",
-          "enunciado": "How did you go ________ this situation without any help?"
+          "enunciado": "How did you go ________ this situation without any help?",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.8",
           "tipo": "lacunas",
-          "enunciado": "________ you and me: he’s not that into you."
+          "enunciado": "________ you and me: he’s not that into you.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.9",
           "tipo": "lacunas",
-          "enunciado": "I took this money ________ my savings."
+          "enunciado": "I took this money ________ my savings.",
+          "pontos": 7.14
         },
         {
           "rotulo": "1.10",
           "tipo": "lacunas",
-          "enunciado": "Get ________, you’re ten minutes late. You don’t want to miss the flight!"
+          "enunciado": "Get ________, you’re ten minutes late. You don’t want to miss the flight!",
+          "pontos": 7.14
         }
       ]
     },
@@ -101,7 +111,8 @@ const prova: ProvaInterativa = {
             "gardening, plants, gardens, rewarding, beauty, physical, bustle",
             "physical, gardening, bustle, beauty, plants, gardens, rewarding"
           ],
-          "rotulo": "1."
+          "rotulo": "1.",
+          "pontos": 7.14
         }
       ]
     },
@@ -114,12 +125,14 @@ const prova: ProvaInterativa = {
         {
           "rotulo": "3.1",
           "tipo": "texto",
-          "enunciado": "He was so tired, that he decided to **sleep a little** before lunch."
+          "enunciado": "He was so tired, that he decided to **sleep a little** before lunch.",
+          "pontos": 7.14
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
-          "enunciado": "The prime minister believes that investments in education will never **be compensated**."
+          "enunciado": "The prime minister believes that investments in education will never **be compensated**.",
+          "pontos": 7.14
         }
       ]
     },
@@ -139,6 +152,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Write the letter:",
+          "pontos": 7.18,
           "linhas": 10,
           "placeholder": "Write your text here…"
         }

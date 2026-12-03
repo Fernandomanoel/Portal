@@ -1,4 +1,4 @@
-import type { Envio, LancarNotaInput, ReciboEnvio } from "@/types/envio";
+import type { Envio, LancarNotaEscritaInput, ReciboEnvio } from "@/types/envio";
 import type { FichaUnidade, SessaoProfessor, Unidade } from "@/types/unidade";
 import { comUnidade } from "./unidade";
 import type { ProvaInterativa, ProvaParaAluno, ResultadoItem } from "@/types/quiz";
@@ -97,6 +97,6 @@ export function listarEnvios(filtros: { provaId?: string; busca?: string } = {})
 
 /** `prova` vem com o gabarito; é nula se o arquivo da prova saiu do portal depois do envio. */
 export const obterEnvio = (id: string) => chamar<{ envio: Envio; prova: ProvaInterativa | null }>(`envios/${encodeURIComponent(id)}`);
-export const lancarNota = (id: string, input: LancarNotaInput) => chamar<Envio>(`envios/${encodeURIComponent(id)}`, comJson("PATCH", input));
+export const lancarNota = (id: string, input: LancarNotaEscritaInput) => chamar<Envio>(`envios/${encodeURIComponent(id)}`, comJson("PATCH", input));
 export const apagarEnvio = (id: string) => chamar<void>(`envios/${encodeURIComponent(id)}`, { method: "DELETE" });
 export const urlArquivo = (id: string) => `/api/envios/${encodeURIComponent(id)}/arquivo`;

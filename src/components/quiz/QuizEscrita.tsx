@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 
+import { formatarPontos, pedacosDaFrase } from "@/lib/escolhaNaFrase";
 import { LACUNA, contarLacunas, lerEscolhas, type ProvaEscrita, type QuestaoEscrita } from "@/types/quiz";
 import estilos from "./QuizEscrita.module.css";
 
@@ -32,6 +33,23 @@ export function Negrito({ texto }: { texto: string }) {
   return (
     <>
       {texto.split(/\*\*(.+?)\*\*/g).map((parte, i) => (i % 2 ? <strong key={i}>{parte}</strong> : parte))}
+    </>
+  );
+}
+
+/** Enunciado de uma questão de escolha: a opção marcada aparece no lugar da lacuna, como se completasse a frase. */
+export function FraseComEscolha({ enunciado, escolhida }: { enunciado: string; escolhida: string | null }) {
+  return (
+    <>
+      {pedacosDaFrase(enunciado, escolhida).map((pedaco, i) =>
+        "texto" in pedaco ? (
+          <Negrito key={i} texto={pedaco.texto} />
+        ) : (
+          <span key={i} className={pedaco.lacuna ? estilos.completa : estilos.semResposta}>
+            {pedaco.lacuna ?? "________"}
+          </span>
+        ),
+      )}
     </>
   );
 }
@@ -71,7 +89,7 @@ function Lacunas({ id, enunciado, valor, aoMudar }: { id: string; enunciado: str
 }
 
 export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
-  let indice = -1;
+  const inicios = prova.tarefas.map((_, t) => prova.tarefas.slice(0, t).reduce((soma, x) => soma + x.questoes.length, 0));
   return (
     <>
       {prova.tarefas.map((tarefa, t) => (
@@ -100,8 +118,7 @@ export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
 
           <ol className={estilos.questoes}>
             {tarefa.questoes.map((questao, q) => {
-              indice += 1;
-              const i = indice;
+              const i = inicios[t] + q;
               const id = `escrita-${i}`;
               return (
                 <li key={q} className={estilos.questao} data-respondida={estaRespondida(questao, respostas[i]) ? "sim" : "nao"}>
@@ -109,14 +126,18 @@ export function QuizEscrita({ prova, respostas, aoResponder }: Props) {
                   <div className={estilos.corpo}>
                     {questao.pontos !== undefined && (
                       <span className={estilos.pontos}>
-                        {questao.pontos} {questao.pontos === 1 ? "pt" : "pts"}
+                        {formatarPontos(questao.pontos)} {questao.pontos === 1 ? "pt" : "pts"}
                       </span>
                     )}
                     {questao.tipo === "lacunas" ? (
                       <Lacunas id={id} enunciado={questao.enunciado} valor={respostas[i]} aoMudar={(v) => aoResponder(i, v)} />
                     ) : (
                       <label className={estilos.frase} htmlFor={id}>
-                        <Negrito texto={questao.enunciado} />
+                        {questao.tipo === "escolha" && !questao.varias ? (
+                          <FraseComEscolha enunciado={questao.enunciado} escolhida={typeof respostas[i] === "number" ? questao.opcoes[respostas[i] as number] : null} />
+                        ) : (
+                          <Negrito texto={questao.enunciado} />
+                        )}
                       </label>
                     )}
                     {questao.complemento && <p className={estilos.complemento}>{questao.complemento}</p>}

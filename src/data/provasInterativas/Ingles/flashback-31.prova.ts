@@ -33,7 +33,7 @@ const prova: ProvaInterativa = {
             "won't disappear",
             "have disappeared"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.2",
@@ -44,7 +44,7 @@ const prova: ProvaInterativa = {
             "will be",
             "there be"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.3",
@@ -55,7 +55,7 @@ const prova: ProvaInterativa = {
             "doesn't act",
             "to act"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.4",
@@ -66,7 +66,7 @@ const prova: ProvaInterativa = {
             "bake",
             "baked"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.5",
@@ -77,7 +77,7 @@ const prova: ProvaInterativa = {
             "doesn't change",
             "change"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.6",
@@ -88,7 +88,7 @@ const prova: ProvaInterativa = {
             "should probably need",
             "can probably need"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.7",
@@ -99,7 +99,7 @@ const prova: ProvaInterativa = {
             "will to celebrate",
             "will celebrated"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.8",
@@ -110,7 +110,7 @@ const prova: ProvaInterativa = {
             "doesn't do",
             "won't do"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.9",
@@ -121,7 +121,7 @@ const prova: ProvaInterativa = {
             "won't be",
             "didn't be"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.10",
@@ -132,7 +132,7 @@ const prova: ProvaInterativa = {
             "won't be",
             "didn't be"
           ],
-          "pontos": 30
+          "pontos": 4.29
         }
       ]
     },
@@ -150,25 +150,25 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "texto",
           "enunciado": "SITUATION: Ryan spends too much money on stuff. As a result, she doesn't have enough money to buy a car.",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "2.2",
           "tipo": "texto",
           "enunciado": "SITUATION: I don't have a car, so I am not able to travel to work more comfortably.",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "2.3",
           "tipo": "texto",
           "enunciado": "SITUATION: Jim is a couch potato and, because of this, he is overweight.",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "2.4",
           "tipo": "texto",
           "enunciado": "SITUATION: Unfortunately, tomorrow is Wednesday, and not Saturday. So, I can’t sleep late.",
-          "pontos": 40
+          "pontos": 5.71
         }
       ]
     },
@@ -186,25 +186,25 @@ const prova: ProvaInterativa = {
           "rotulo": "3.1",
           "tipo": "texto",
           "enunciado": "I /not talk / Lisa / yesterday [Simple Past]",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
           "enunciado": "They / be / married / 1980 [Present Perfect]",
-          "pontos": 40
+          "pontos": 5.71
         },
         {
           "rotulo": "3.3",
           "tipo": "texto",
           "enunciado": "I / get / my dog / two years [Simple Past]",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.4",
           "tipo": "texto",
           "enunciado": "it / rain / all day [Present Perfect]",
-          "pontos": 40
+          "pontos": 5.71
         }
       ]
     },
@@ -223,7 +223,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 14.26,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

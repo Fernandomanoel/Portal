@@ -37,7 +37,7 @@ const prova: ProvaInterativa = {
             "seldom",
             "rarely"
           ],
-          "pontos": 38
+          "pontos": 5.43
         },
         {
           "rotulo": "1.2",
@@ -49,7 +49,7 @@ const prova: ProvaInterativa = {
             "never / never",
             "always / always"
           ],
-          "pontos": 38
+          "pontos": 5.43
         },
         {
           "rotulo": "1.3",
@@ -61,7 +61,7 @@ const prova: ProvaInterativa = {
             "she rarely",
             "she always"
           ],
-          "pontos": 38
+          "pontos": 5.43
         },
         {
           "rotulo": "1.4",
@@ -73,7 +73,7 @@ const prova: ProvaInterativa = {
             "never",
             "sometimes"
           ],
-          "pontos": 38
+          "pontos": 5.43
         },
         {
           "rotulo": "1.5",
@@ -85,7 +85,7 @@ const prova: ProvaInterativa = {
             "never",
             "often"
           ],
-          "pontos": 38
+          "pontos": 5.43
         },
         {
           "rotulo": "1.6",
@@ -97,7 +97,7 @@ const prova: ProvaInterativa = {
             "always",
             "frequently"
           ],
-          "pontos": 38
+          "pontos": 5.43
         },
         {
           "rotulo": "1.7",
@@ -109,7 +109,7 @@ const prova: ProvaInterativa = {
             "always",
             "generally"
           ],
-          "pontos": 38
+          "pontos": 5.43
         },
         {
           "rotulo": "1.8",
@@ -121,7 +121,7 @@ const prova: ProvaInterativa = {
             "rarely",
             "sometimes"
           ],
-          "pontos": 34
+          "pontos": 4.86
         }
       ]
     },
@@ -141,7 +141,7 @@ const prova: ProvaInterativa = {
             "has",
             "is having"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.2",
@@ -153,7 +153,7 @@ const prova: ProvaInterativa = {
             "hasn't drunk",
             "haven't drunk"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.3",
@@ -165,7 +165,7 @@ const prova: ProvaInterativa = {
             "could stop smoke",
             "stop would smoke"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.4",
@@ -177,7 +177,7 @@ const prova: ProvaInterativa = {
             "has studied",
             "have studied"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.5",
@@ -189,7 +189,7 @@ const prova: ProvaInterativa = {
             "will notice",
             "did notice"
           ],
-          "pontos": 30
+          "pontos": 4.29
         }
       ]
     },
@@ -206,31 +206,31 @@ const prova: ProvaInterativa = {
           "rotulo": "3.1",
           "tipo": "texto",
           "enunciado": "Paula / can / not / stand / play / piano / but / like / sing",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.2",
           "tipo": "texto",
           "enunciado": "My / mother / enjoy / go / out / lunch",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.3",
           "tipo": "texto",
           "enunciado": "Irma / does / not / mind / walk / school",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.4",
           "tipo": "texto",
           "enunciado": "Laurie / simply / can / not / live / without / cook / healthy / food",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.5",
           "tipo": "texto",
           "enunciado": "I / talk / Martha / but / she / deny / take / money",
-          "pontos": 30
+          "pontos": 4.29
         }
       ]
     },
@@ -248,7 +248,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 14.23,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

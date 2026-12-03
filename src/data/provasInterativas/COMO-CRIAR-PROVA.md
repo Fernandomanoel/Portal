@@ -144,6 +144,10 @@ const prova: ProvaInterativa = {
 };
 ```
 
+Toda prova escrita vale **100 pontos** (soma de `pontos`; questão sem pontos vale como a do meio). Na correção o professor
+marca cada questão como certa, errada ou uma fração dos pontos (ou dá só a nota geral) e a nota de 0 a 10 sai da soma. Os pontos de
+cada questão ficam em `pontosQuestoes` no envio. Depois de lançada a nota, aparece a mensagem do histórico e da nota.
+
 Arquivos em `Ingles/` (o servidor deriva a área do caminho) e a entrada em `PROVAS_INGLES`
 (`src/data/ingles.ts`). Figuras ficam em `public/provas/ingles/`.
 

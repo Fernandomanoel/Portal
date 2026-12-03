@@ -30,7 +30,7 @@ const prova: ProvaInterativa = {
             "whose",
             "when"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.2",
@@ -41,7 +41,7 @@ const prova: ProvaInterativa = {
             "who",
             "when"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.3",
@@ -52,7 +52,7 @@ const prova: ProvaInterativa = {
             "who",
             "that"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.4",
@@ -63,7 +63,7 @@ const prova: ProvaInterativa = {
             "which",
             "who"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.5",
@@ -74,7 +74,7 @@ const prova: ProvaInterativa = {
             "which",
             "who"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.6",
@@ -85,7 +85,7 @@ const prova: ProvaInterativa = {
             "what",
             "when"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.7",
@@ -96,7 +96,7 @@ const prova: ProvaInterativa = {
             "what",
             "where"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.8",
@@ -107,7 +107,7 @@ const prova: ProvaInterativa = {
             "what",
             "where"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.9",
@@ -118,7 +118,7 @@ const prova: ProvaInterativa = {
             "what",
             "where"
           ],
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "1.10",
@@ -129,7 +129,7 @@ const prova: ProvaInterativa = {
             "what",
             "that"
           ],
-          "pontos": 30
+          "pontos": 4.29
         }
       ]
     },
@@ -148,31 +148,31 @@ const prova: ProvaInterativa = {
           "rotulo": "2.1",
           "tipo": "lacunas",
           "enunciado": "I _______________ eat dinner a little earlier today to improve my digestion.",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.2",
           "tipo": "lacunas",
           "enunciado": "Maggie needs a high grade in her test tomorrow. She _______________ study a lot for it.",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.3",
           "tipo": "lacunas",
           "enunciado": "John is all sweaty and panting. He _______________ be really tired.",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.4",
           "tipo": "lacunas",
           "enunciado": "Side effects of this medication _______________ include upset stomach and fever.",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "2.5",
           "tipo": "lacunas",
           "enunciado": "Considering the amount of work at the company, the Smiths _______________ need to work late all week.",
-          "pontos": 30
+          "pontos": 4.29
         }
       ]
     },
@@ -187,31 +187,31 @@ const prova: ProvaInterativa = {
           "rotulo": "3.1",
           "tipo": "lacunas",
           "enunciado": "[TO DIET] Does Henry fancy _______________?",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.2",
           "tipo": "lacunas",
           "enunciado": "[TO WATCH] Would you like _______________ a game tonight?",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.3",
           "tipo": "lacunas",
           "enunciado": "[TO VISIT] How about _______________ the dentist tomorrow?",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.4",
           "tipo": "lacunas",
           "enunciado": "[TO TAKE] Would you consider _______________ a pain killer for your backache?",
-          "pontos": 30
+          "pontos": 4.29
         },
         {
           "rotulo": "3.5",
           "tipo": "lacunas",
           "enunciado": "[TO GO OUT] Would you like _______________ with Sam and I tonight?",
-          "pontos": 30
+          "pontos": 4.29
         }
       ]
     },
@@ -224,7 +224,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Essay:",
-          "pontos": 100,
+          "pontos": 14.2,
           "linhas": 12,
           "placeholder": "Write your essay here…"
         }

@@ -26,7 +26,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "2",
@@ -36,7 +36,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "3",
@@ -46,7 +46,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "4",
@@ -56,7 +56,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "5",
@@ -66,7 +66,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "6",
@@ -76,7 +76,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "7",
@@ -86,7 +86,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "8",
@@ -96,7 +96,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "9",
@@ -106,7 +106,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         },
         {
           "rotulo": "10",
@@ -116,7 +116,7 @@ const prova: ProvaInterativa = {
             "can",
             "can't"
           ],
-          "pontos": 2
+          "pontos": 2.86
         }
       ]
     },
@@ -133,7 +133,7 @@ const prova: ProvaInterativa = {
             "Were there",
             "There were"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "2",
@@ -145,7 +145,7 @@ const prova: ProvaInterativa = {
             "There was",
             "There were"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "3",
@@ -157,7 +157,7 @@ const prova: ProvaInterativa = {
             "There are",
             "There were"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "4",
@@ -169,7 +169,7 @@ const prova: ProvaInterativa = {
             "There are",
             "There were"
           ],
-          "pontos": 5
+          "pontos": 7.14
         },
         {
           "rotulo": "5",
@@ -181,7 +181,7 @@ const prova: ProvaInterativa = {
             "Is there",
             "Are there"
           ],
-          "pontos": 5
+          "pontos": 7.14
         }
       ]
     },
@@ -196,31 +196,31 @@ const prova: ProvaInterativa = {
           "rotulo": "1",
           "tipo": "texto",
           "enunciado": "These are our gloves.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "2",
           "tipo": "texto",
           "enunciado": "This is my camera.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "3",
           "tipo": "texto",
           "enunciado": "Those are her suitcases.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "4",
           "tipo": "texto",
           "enunciado": "That is their rocker.",
-          "pontos": 3
+          "pontos": 4.29
         },
         {
           "rotulo": "5",
           "tipo": "texto",
           "enunciado": "This is your furniture.",
-          "pontos": 3
+          "pontos": 4.29
         }
       ]
     },
@@ -230,7 +230,7 @@ const prova: ProvaInterativa = {
         {
           "tipo": "texto",
           "enunciado": "Suppose you need to move to another city. What do you have to do before you move?",
-          "pontos": 10,
+          "pontos": 14.25,
           "linhas": 8,
           "placeholder": "Write your composition here…"
         }
