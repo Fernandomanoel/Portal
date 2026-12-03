@@ -56,7 +56,7 @@ export function ProvaIdentificacao({ prova, travada, aoComecar, aoVoltar }: Prop
           <li>
             <Icone nome={travada ? "cadeado" : "link"} tamanho={18} />
             {travada
-              ? "A prova abre em tela cheia. Depois que você entra, não pode sair: se trocar de aba ou de janela, ela trava e só volta com o login do professor(a)."
+              ? "A prova abre em tela cheia. Depois que você entra, não pode sair: se trocar de aba ou de janela, ela trava e só volta com o login do professor(a). O navegador vai mostrar um aviso sobre a tecla Esc: não aperte."
               : "Nesta prova você pode usar outras abas e programas."}
           </li>
           <li>

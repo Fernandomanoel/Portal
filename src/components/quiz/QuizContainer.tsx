@@ -158,7 +158,11 @@ export function QuizContainer({ prova, provaId, voltarPara }: Props) {
 
   async function aoLiberar(professor: string) {
     definirSaidas((atual) => atual.map((s) => (s.liberadaEm ? s : { ...s, liberadaEm: new Date().toISOString(), liberadaPor: professor })));
+    // Voltar à tela cheia e o fim da janelinha de login do navegador mexem no foco da página: sem esta folga, isso
+    // contaria como uma saída nova e travaria a prova logo depois de o professor liberar.
+    trava.pausar();
     await trava.entrarTelaCheia();
+    trava.retomar(2500);
   }
 
   async function enviar() {

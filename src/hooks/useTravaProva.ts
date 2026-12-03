@@ -68,11 +68,11 @@ export function useTravaProva(ativa: boolean, aoSair: (motivo: SaidaProva["motiv
     pausada.current = true;
   }, []);
 
-  const retomar = useCallback(() => {
+  const retomar = useCallback((espera = 800) => {
     window.clearTimeout(retomarTimer.current);
     retomarTimer.current = window.setTimeout(() => {
       pausada.current = false;
-    }, 800);
+    }, espera);
   }, []);
 
   return { entrarTelaCheia, sairTelaCheia, pausar, retomar };
