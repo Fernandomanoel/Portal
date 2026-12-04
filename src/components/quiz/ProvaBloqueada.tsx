@@ -6,6 +6,13 @@ import { lerFicha } from "@/lib/unidade";
 import type { SaidaProva } from "@/types/envio";
 import estilos from "./ProvaAplicada.module.css";
 
+/**
+ * Campo de senha que o navegador não reconhece como senha: com `type="password"` o Chrome abre o balão «Salvar senha?» depois
+ * do envio, e esse balão tira o foco da página, o que trava a prova de novo. Onde o navegador não sabe mascarar um campo de
+ * texto, volta ao campo de senha comum (sem sugestão de salvar).
+ */
+const MASCARA_NO_TEXTO = typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("-webkit-text-security", "disc");
+
 const MOTIVO: Record<SaidaProva["motivo"], string> = {
   aba: "trocou de aba",
   janela: "abriu outra janela ou programa",
@@ -56,11 +63,34 @@ export function ProvaBloqueada({ saida, aoLiberar }: Props) {
 
         <div className={estilos.campo}>
           <label htmlFor="liberar-usuario">Usuário do professor</label>
-          <input id="liberar-usuario" value={usuario} onChange={(e) => definirUsuario(e.target.value)} autoComplete="off" autoFocus />
+          <input
+            id="liberar-usuario"
+            name="liberacao-usuario"
+            value={usuario}
+            onChange={(e) => definirUsuario(e.target.value)}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            data-1p-ignore
+            data-lpignore="true"
+            autoFocus
+          />
         </div>
         <div className={estilos.campo}>
           <label htmlFor="liberar-senha">Senha do professor</label>
-          <input id="liberar-senha" type="password" value={senha} onChange={(e) => definirSenha(e.target.value)} autoComplete="off" />
+          <input
+            id="liberar-senha"
+            name="liberacao-codigo"
+            type={MASCARA_NO_TEXTO ? "text" : "password"}
+            className={MASCARA_NO_TEXTO ? estilos.senhaMascarada : undefined}
+            value={senha}
+            onChange={(e) => definirSenha(e.target.value)}
+            autoComplete={MASCARA_NO_TEXTO ? "off" : "new-password"}
+            autoCapitalize="off"
+            spellCheck={false}
+            data-1p-ignore
+            data-lpignore="true"
+          />
         </div>
         {erro && (
           <p className={estilos.campoErro} role="alert">

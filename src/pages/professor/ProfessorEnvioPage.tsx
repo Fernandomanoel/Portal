@@ -14,6 +14,8 @@ import { MensagemHistorico } from "./MensagemHistorico";
 import { MensagemResultado } from "./MensagemResultado";
 import { dataHora, duracao, hora, nota, situacaoDaNota, tamanhoLegivel } from "./formato";
 import { useProfessor } from "./ProfessorLayout";
+import { CorrecaoEscrita } from "./CorrecaoEscrita";
+import { MensagemInglesHistorico } from "./MensagemInglesHistorico";
 import estilos from "./ProfessorEnvioPage.module.css";
 
 type Estado =
@@ -76,6 +78,7 @@ interface DetalheProps {
 }
 
 function DetalheEnvio({ envio, prova, aoAtualizar, aoSessaoVencida }: DetalheProps) {
+  if (prova?.tipo === "escrita") return <DetalheEscrita envio={envio} prova={prova} aoAtualizar={aoAtualizar} aoSessaoVencida={aoSessaoVencida} />;
   return (
     <>
       <CabecalhoPagina titulo={envio.nomeAluno} texto={envio.provaTitulo} voltarPara={rotas.professor()} />
@@ -140,6 +143,69 @@ function DetalheEnvio({ envio, prova, aoAtualizar, aoSessaoVencida }: DetalhePro
           </p>
           <BotaoApagar envio={envio} aoSessaoVencida={aoSessaoVencida} />
         </aside>
+      </div>
+    </>
+  );
+}
+
+/** Prova escrita (Inglês): a prova ocupa a largura toda para corrigir com calma; a mensagem do histórico fica em outra aba. */
+function DetalheEscrita({ envio, prova, aoAtualizar, aoSessaoVencida }: DetalheProps & { prova: Extract<ProvaInterativa, { tipo: "escrita" }> }) {
+  const [aba, definirAba] = useState<"correcao" | "mensagem">("correcao");
+  const corrigida = envio.nota !== null && !!envio.corrigidaPor;
+  return (
+    <>
+      <CabecalhoPagina titulo={envio.nomeAluno} texto={envio.provaTitulo} voltarPara={rotas.professor()} />
+      <div className={estilos.paginaEscrita}>
+        <dl className={estilos.resumo}>
+          <div>
+            <dt>Começou</dt>
+            <dd className="tabular">{dataHora(envio.iniciadaEm)}</dd>
+          </div>
+          <div>
+            <dt>Enviou</dt>
+            <dd className="tabular">{dataHora(envio.enviadaEm)}</dd>
+          </div>
+          <div>
+            <dt>Tempo de prova</dt>
+            <dd className="tabular">{duracao(envio.iniciadaEm, envio.enviadaEm)}</dd>
+          </div>
+        </dl>
+        <Saidas saidas={envio.saidas} />
+
+        <div className={estilos.abas} role="tablist" aria-label="Partes da correção">
+          <button type="button" role="tab" id="aba-correcao" aria-selected={aba === "correcao"} aria-controls="painel-correcao" className={estilos.aba} onClick={() => definirAba("correcao")}>
+            Correção da prova
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="aba-mensagem"
+            aria-selected={aba === "mensagem"}
+            aria-controls="painel-mensagem"
+            className={estilos.aba}
+            disabled={!corrigida}
+            title={corrigida ? undefined : "Lance a nota para abrir a mensagem"}
+            onClick={() => definirAba("mensagem")}
+          >
+            Mensagem do histórico e da nota
+          </button>
+        </div>
+
+        {aba === "correcao" ? (
+          <div role="tabpanel" id="painel-correcao" aria-labelledby="aba-correcao">
+            <CorrecaoEscrita envio={envio} prova={prova} aoAtualizar={aoAtualizar} aoSessaoVencida={aoSessaoVencida} aoAbrirMensagem={() => definirAba("mensagem")} />
+          </div>
+        ) : (
+          <div role="tabpanel" id="painel-mensagem" aria-labelledby="aba-mensagem">
+            <MensagemInglesHistorico key={`${envio.id}-${envio.nota}`} envio={envio} />
+          </div>
+        )}
+
+        <p className={`${estilos.apagarEm} tabular`}>
+          <Icone nome="relogio" tamanho={16} />
+          Apagado sozinho em {new Date(envio.apagarEm).toLocaleDateString("pt-BR")}
+        </p>
+        <BotaoApagar envio={envio} aoSessaoVencida={aoSessaoVencida} />
       </div>
     </>
   );
@@ -239,7 +305,7 @@ function Respostas({ envio, prova }: { envio: Envio; prova: ProvaInterativa | nu
             );
           }
 
-          const pergunta = prova && prova.tipo !== "pratica" ? prova.perguntas[i] : undefined;
+          const pergunta = prova && prova.tipo !== "pratica" && prova.tipo !== "escrita" ? prova.perguntas[i] : undefined;
 
           if (pergunta && pergunta.tipo === "dissertativa" && pergunta.verificacoes) {
             const texto = String(resposta ?? "");

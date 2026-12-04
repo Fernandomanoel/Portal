@@ -636,3 +636,60 @@ legend.enunciado {
   border-radius: var(--radius);
   background: #000;
 }
+
+/* ---------- Prova escrita: fundo pastel próprio (um por prova) e painéis claros, bem diferentes das provas de Informática ---------- */
+.escrita {
+  max-width: 820px;
+  padding-top: var(--space-4);
+}
+
+/* Durante a prova a folha é mais larga: tem redação e textos longos. */
+.escritaLarga {
+  max-width: 1000px;
+}
+
+.escrita .topo {
+  /* O título rola junto com a página: fixo, ele cortava as questões que passavam por baixo. */
+  position: static;
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--prova-destaque) 22%, var(--line));
+  border-left: 5px solid var(--prova-destaque);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(30, 41, 90, 0.16);
+}
+
+.escrita .titulo {
+  color: var(--ink);
+  font-size: var(--text-base);
+  letter-spacing: 0.02em;
+}
+
+.escrita .aluno {
+  color: var(--ink-soft);
+}
+
+.escrita .andamento {
+  color: var(--prova-destaque);
+  font-weight: 800;
+}
+
+.escrita .acoes {
+  padding: var(--space-4) var(--space-5);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(30, 41, 90, 0.14);
+}
+
+.escrita .enviar {
+  border-radius: 4px;
+  background: var(--prova-destaque);
+  color: #fff;
+}
+
+.escrita .enviar:disabled {
+  background: var(--surface-soft);
+  color: var(--ink-faint);
+}

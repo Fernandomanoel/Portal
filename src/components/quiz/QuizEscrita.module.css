@@ -1,0 +1,224 @@
+/* Prova escrita: folha de caderno em vez de cartões redondos. Sem círculos: números em texto, cantos retos, opções em retângulos. */
+.tarefa {
+  position: relative;
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(30, 41, 90, 0.14);
+}
+
+.faixa {
+  padding: var(--space-4) var(--space-5);
+  border-left: 5px solid var(--prova-destaque);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--prova-de) 62%, var(--surface)), color-mix(in srgb, var(--prova-para) 40%, var(--surface)));
+}
+
+.tituloTarefa {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.apoio {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--prova-destaque) 5%, var(--surface));
+}
+
+.instrucao {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.banco {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.banco li {
+  padding: 2px var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--prova-destaque) 45%, var(--line));
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.figura {
+  width: min(100%, 420px);
+  border-radius: 6px;
+}
+
+.questoes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.questao {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 140ms var(--ease-out);
+}
+
+.questao:last-child {
+  border-bottom: 0;
+}
+
+.questao[data-respondida="sim"] {
+  box-shadow: inset 4px 0 0 var(--prova-destaque);
+}
+
+.rotulo {
+  color: var(--prova-destaque);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.corpo {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.pontos {
+  justify-self: end;
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.frase {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--ink);
+  font-size: var(--text-base);
+  line-height: 2.1;
+}
+
+.complemento {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-style: italic;
+}
+
+.lacuna {
+  min-width: 6rem;
+  max-width: 100%;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-bottom: 2px solid var(--prova-destaque);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--prova-destaque) 7%, transparent);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lacuna:focus {
+  outline: none;
+  background: color-mix(in srgb, var(--prova-destaque) 16%, transparent);
+}
+
+.texto {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-bottom: 2px solid var(--prova-destaque);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.texto:focus {
+  outline: none;
+  background: color-mix(in srgb, var(--prova-destaque) 6%, var(--surface));
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.opcao {
+  position: relative;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+
+.opcao:hover {
+  border-color: var(--prova-destaque);
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opcao[data-marcada="sim"] {
+  border-color: var(--prova-destaque);
+  background: color-mix(in srgb, var(--prova-destaque) 14%, var(--surface));
+  box-shadow: inset 4px 0 0 var(--prova-destaque);
+  font-weight: 800;
+}
+
+.opcao:has(.radio:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .questao {
+    grid-template-columns: 2.2rem 1fr;
+    padding-inline: var(--space-4);
+  }
+}
+
+.completa {
+  padding: 0 var(--space-2);
+  border-bottom: 2px solid var(--prova-destaque);
+  background: color-mix(in srgb, var(--prova-destaque) 14%, transparent);
+  color: var(--prova-destaque);
+  font-weight: 800;
+}
+
+.semResposta {
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}

@@ -1,4 +1,5 @@
 import type { NomeFigura } from "@/components/ingles/figuras";
+import type { TemaProva } from "./quiz";
 import type { ArquivoProva } from "./prova";
 
 /**
@@ -211,4 +212,7 @@ export interface AtalhoIngles {
 export interface ProvaIngles extends ArquivoProva {
   /** Agrupa as provas por nível ou módulo dentro da seção de Inglês. */
   grupo?: string;
+  /** Número do Flashback e as cores da prova, para a lista mostrar o mesmo fundo que a prova tem. */
+  numero?: number;
+  tema?: TemaProva;
 }

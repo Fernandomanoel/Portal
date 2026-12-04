@@ -1,6 +1,6 @@
 import { conferirItem } from "../src/lib/correcaoProva.js";
 import { respostaAceita, verificarCodigo } from "../src/lib/correcaoTexto.js";
-import type { CampoProva, EntradaCampo, ProvaAutocorrigida, ProvaInterativa, ProvaParaAluno } from "../src/types/quiz.js";
+import { contarLacunas, lerEscolhas, todasAsQuestoesEscrita, type CampoProva, type EntradaCampo, type ProvaAutocorrigida, type ProvaInterativa, type ProvaParaAluno } from "../src/types/quiz.js";
 import { REGISTRO_PROVAS } from "./provas.gerado.js";
 
 export async function acharProva(id: string): Promise<ProvaInterativa | null> {
@@ -19,7 +19,7 @@ function entradaDe(campo: CampoProva): EntradaCampo {
 }
 
 export function semGabarito(prova: ProvaInterativa): ProvaParaAluno {
-  if (prova.tipo === "descritiva" || prova.tipo === "pratica") return prova;
+  if (prova.tipo === "descritiva" || prova.tipo === "pratica" || prova.tipo === "escrita") return prova;
   if (prova.tipo === "autocorrigida") {
     return {
       ...prova,
@@ -52,6 +52,28 @@ export function tipoDe(prova: ProvaInterativa) {
  */
 export function validarRespostas(prova: ProvaInterativa, respostas: unknown): { ok: true; respostas: (number | string | null)[] } | { ok: false; erro: string } {
   if (prova.tipo === "pratica") return { ok: true, respostas: [] };
+  if (prova.tipo === "escrita") {
+    const questoes = todasAsQuestoesEscrita(prova);
+    if (!Array.isArray(respostas) || respostas.length !== questoes.length) return { ok: false, erro: "As respostas não batem com o número de questões da prova." };
+    // Sem obrigatoriedade: o professor corrige à mão, e questão em branco é questão sem resposta.
+    return {
+      ok: true,
+      respostas: respostas.map((r, i) => {
+        const q = questoes[i];
+        if (q.tipo === "escolha" && q.varias) return JSON.stringify(lerEscolhas(r).filter((n) => n >= 0 && n < q.opcoes.length));
+        if (q.tipo === "escolha") return Number.isInteger(r) && (r as number) >= 0 && (r as number) < q.opcoes.length ? (r as number) : null;
+        if (q.tipo === "texto") return typeof r === "string" ? r.slice(0, 8_000) : "";
+        let partes: unknown = [];
+        try {
+          partes = typeof r === "string" ? JSON.parse(r) : [];
+        } catch {
+          partes = [];
+        }
+        const lista = Array.isArray(partes) ? partes : [];
+        return JSON.stringify(Array.from({ length: contarLacunas(q.enunciado) }, (_, k) => (typeof lista[k] === "string" ? (lista[k] as string).slice(0, 300) : "")));
+      }),
+    };
+  }
   if (prova.tipo === "autocorrigida") {
     if (!Array.isArray(respostas) || respostas.length !== prova.itens.length) {
       return { ok: false, erro: "As respostas não batem com o número de questões da prova." };
@@ -99,7 +121,7 @@ export function valoresDoItem(item: ProvaAutocorrigida["itens"][number], bruto: 
 }
 
 export function corrigir(prova: ProvaInterativa, respostas: (number | string | null)[]) {
-  if (prova.tipo === "pratica" || prova.tipo === "descritiva") return null;
+  if (prova.tipo === "pratica" || prova.tipo === "descritiva" || prova.tipo === "escrita") return null;
   if (prova.tipo === "autocorrigida") {
     const acertos = prova.itens.reduce((soma, item, i) => (conferirItem(item, valoresDoItem(item, respostas[i])).certo ? soma + 1 : soma), 0);
     const total = prova.itens.length;

@@ -1,0 +1,57 @@
+.corpo {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.figura {
+  width: min(100%, 240px);
+  border-radius: var(--radius);
+}
+
+.frase {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.preenchida {
+  padding: 0 var(--space-2);
+  border-bottom: 2px solid var(--brand);
+  border-radius: 2px;
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+  font-weight: 800;
+}
+
+.escolha,
+.texto {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-sm);
+  background: var(--brand-tint);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.vazia {
+  margin: 0;
+  padding: 0 var(--space-2);
+  background: transparent;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+.complemento {
+  margin: 0;
+  white-space: pre-line;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  font-style: italic;
+}

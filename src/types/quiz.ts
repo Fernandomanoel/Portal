@@ -177,7 +177,85 @@ export interface ProvaAutocorrigida extends RegrasProva {
   itens: ItemProva[];
 }
 
-export type ProvaInterativa = ProvaMultiplaEscolha | ProvaDescritiva | ProvaPratica | ProvaMista | ProvaAutocorrigida;
+/** Fundo da prova escrita: um degradê pastel e formas suaves, diferentes em cada prova. */
+export interface TemaProva {
+  /** Cores pastel do degradê de fundo (cores CSS). */
+  de: string;
+  para: string;
+  /** Cor escura de destaque (números, botão, linhas), com bom contraste sobre branco. */
+  destaque: string;
+  /** Desenho suave por cima do degradê. */
+  forma: "riscos" | "bolhas" | "ondas" | "malha";
+  /** Inclinação do degradê, em graus. */
+  angulo: number;
+}
+
+/**
+ * Questão da prova escrita. O professor corrige à mão: nada aqui tem gabarito.
+ * `rotulo` é o número como aparece na prova original («1», «a)», «3.1»); `pontos` só orienta o professor.
+ */
+export type QuestaoEscrita = {
+  rotulo?: string;
+  pontos?: number;
+  /** Texto que fica logo abaixo do enunciado, em cinza (a resposta-modelo que o original mostra, uma dica). */
+  complemento?: string;
+  /** Figura da questão (a foto de uma profissão, por exemplo): arquivo em `public/provas/`. */
+  imagem?: { url: string; alt: string };
+} & (
+  | {
+      /** Cada sequência de três ou mais «_» do enunciado vira uma lacuna para o aluno preencher. */
+      tipo: "lacunas";
+      enunciado: string;
+    }
+  | { tipo: "texto"; enunciado: string; linhas?: number; placeholder?: string }
+  | {
+      tipo: "escolha";
+      enunciado: string;
+      opcoes: string[];
+      /** «Marcar tudo o que for aplicável»: o aluno marca várias e a resposta é a lista dos índices, em texto. */
+      varias?: boolean;
+    }
+);
+
+export interface TarefaEscrita {
+  titulo: string;
+  /** Orientações e exemplos, um parágrafo por item. */
+  instrucoes?: string[];
+  /** Palavras de apoio da tarefa (a lista de verbos), mostradas como etiquetas. */
+  banco?: string[];
+  imagem?: { url: string; alt: string };
+  questoes: QuestaoEscrita[];
+}
+
+/**
+ * Prova escrita: o aluno escreve ou escolhe, o professor corrige manualmente na área do professor, com nota e
+ * observações. Tem fundo em degradê próprio e visual diferente das provas de Informática.
+ */
+export interface ProvaEscrita extends RegrasProva {
+  tipo: "escrita";
+  titulo: string;
+  subtitulo?: string;
+  tema: TemaProva;
+  tarefas: TarefaEscrita[];
+}
+
+/** Lacunas de um enunciado: a regra é uma só para o aluno, o professor e o servidor. */
+export const LACUNA = /_{3,}/g;
+export const contarLacunas = (enunciado: string) => enunciado.match(LACUNA)?.length ?? 0;
+
+/** Resposta de uma escolha múltipla (`varias`): lista de índices em texto («[0,2]»). */
+export function lerEscolhas(valor: unknown): number[] {
+  try {
+    const lista = typeof valor === "string" ? JSON.parse(valor) : [];
+    return Array.isArray(lista) ? lista.filter((n): n is number => Number.isInteger(n)).sort((a, b) => a - b) : [];
+  } catch {
+    return [];
+  }
+}
+
+export const todasAsQuestoesEscrita = (prova: ProvaEscrita) => prova.tarefas.flatMap((t) => t.questoes);
+
+export type ProvaInterativa = ProvaMultiplaEscolha | ProvaDescritiva | ProvaPratica | ProvaMista | ProvaAutocorrigida | ProvaEscrita;
 
 export type EntradaCampo =
   | { tipo: "selecao"; opcoes: { valor: string; texto: string }[] }
@@ -212,7 +290,7 @@ export type ProvaMultiplaEscolhaAluno = Omit<ProvaMultiplaEscolha, "perguntas"> 
 };
 export type PerguntaMistaAluno = Omit<PerguntaMultiplaEscolha, "correta"> | Omit<PerguntaDissertativaAuto, "respostasAceitas" | "verificacoes">;
 export type ProvaMistaAluno = Omit<ProvaMista, "perguntas"> & { perguntas: PerguntaMistaAluno[] };
-export type ProvaParaAluno = ProvaMultiplaEscolhaAluno | ProvaDescritiva | ProvaPratica | ProvaMistaAluno | ProvaAutocorrigidaAluno;
+export type ProvaParaAluno = ProvaMultiplaEscolhaAluno | ProvaDescritiva | ProvaPratica | ProvaMistaAluno | ProvaAutocorrigidaAluno | ProvaEscrita;
 
 export const NOTA_APROVACAO = 7;
 
@@ -232,11 +310,16 @@ export function ehAutocorrigida(prova: ProvaParaAluno): prova is ProvaAutocorrig
   return prova.tipo === "autocorrigida";
 }
 
-export function tipoDaProva(prova: ProvaParaAluno): "multipla_escolha" | "descritiva" | "pratica" | "mista" | "autocorrigida" {
+export function ehEscrita(prova: ProvaParaAluno): prova is ProvaEscrita {
+  return prova.tipo === "escrita";
+}
+
+export function tipoDaProva(prova: ProvaParaAluno): "multipla_escolha" | "descritiva" | "pratica" | "mista" | "autocorrigida" | "escrita" {
   return prova.tipo ?? "multipla_escolha";
 }
 
 export function totalDeQuestoes(prova: ProvaParaAluno): number {
   if (ehPratica(prova)) return 0;
+  if (ehEscrita(prova)) return todasAsQuestoesEscrita(prova).length;
   return ehAutocorrigida(prova) ? prova.itens.length : prova.perguntas.length;
 }

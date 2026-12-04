@@ -27,7 +27,7 @@ export interface Envio {
   /** Caminho do `.prova.ts` dentro de `provasInterativas/` ("IA/prompts"). */
   provaId: string;
   provaTitulo: string;
-  tipoProva: "multipla_escolha" | "descritiva" | "pratica" | "mista" | "autocorrigida";
+  tipoProva: "multipla_escolha" | "descritiva" | "pratica" | "mista" | "autocorrigida" | "escrita";
   nomeAluno: string;
   /** Unidade que liberou a prova (senha da aba Provas). Envios antigos não têm: valem como a unidade padrão. */
   unidade?: string;
@@ -44,9 +44,11 @@ export interface Envio {
    *  só existe na mista: quantas dissertativas não bateram com nenhuma
    *  resposta aceita (a nota fica pendente até o professor conferir). */
   correcao?: { acertos: number; total: number; aRevisar?: number };
-  /** 0 a 10. Nula até o professor corrigir (descritiva e prática). */
+  /** 0 a 10. Nula até o professor corrigir (descritiva, escrita e prática). */
   nota: number | null;
   comentario?: string;
+  /** Prova escrita (Inglês): pontos que o professor deu a cada questão, na ordem da prova; null = ainda não corrigida. */
+  pontosQuestoes?: (number | null)[];
   corrigidaEm?: string;
   corrigidaPor?: string;
   arquivo?: ArquivoEnviado;
@@ -83,6 +85,11 @@ export interface Professor {
 export interface LancarNotaInput {
   nota: number;
   comentario?: string;
+}
+
+/** Correção da prova escrita: o mesmo contrato da nota, mais os pontos de cada questão (opcional). */
+export interface LancarNotaEscritaInput extends LancarNotaInput {
+  pontosQuestoes?: (number | null)[];
 }
 
 export const DIAS_GUARDADOS = 3;

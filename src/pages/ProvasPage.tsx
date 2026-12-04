@@ -4,7 +4,7 @@ import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { EstadoVazio } from "@/components/EstadoVazio";
 import { Icone } from "@/components/Icone";
 import { ProvaCard } from "@/components/cards/ProvaCard";
-import { ListaProvas } from "@/components/provas/ListaProvas";
+import { ListaProvasIngles } from "@/components/provas/ListaProvasIngles";
 import { ProvasLock } from "@/components/provas/ProvasLock";
 import { PROVAS_INGLES } from "@/data/ingles";
 import { entrarNasProvasIngles } from "@/lib/apiProvas";
@@ -190,7 +190,7 @@ export function ProvasPage() {
           {PROVAS_INGLES.length === 0 ? (
             <EstadoVazio icone="prova" titulo="Nenhuma prova de Inglês ainda" texto="As provas de Inglês aparecem aqui assim que forem adicionadas." origem="src/data/ingles.ts" />
           ) : (
-            <ListaProvas arquivos={PROVAS_INGLES} categoria="ingles" />
+            <ListaProvasIngles provas={PROVAS_INGLES} />
           )}
         </>
       )}

@@ -4,13 +4,16 @@ import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { Icone } from "@/components/Icone";
 import { FagaImpressao } from "@/components/faga/FagaImpressao";
 import { FagaTrilha } from "@/components/faga/FagaTrilha";
+import { AtualizarFaga } from "@/components/faga/AtualizarFaga";
+import { DialogoRapido, type PedidoDialogo } from "@/components/faga/DialogoRapido";
 import { ImportarFaga } from "@/components/faga/ImportarFaga";
-import { apagarFaga, criarFaga, dadosDaFaga, listarFagas, listarTurmas, salvarFaga, transferirFaga, type DadosFagaEnvio } from "@/lib/apiFagas";
+import { useMenuContexto, type ItemMenu } from "@/components/faga/MenuContexto";
+import { apagarFaga, apagarTurma, criarFaga, dadosDaFaga, listarFagas, listarTurmas, salvarFaga, salvarTurma, transferirFaga, transferirTurma, type DadosFagaEnvio } from "@/lib/apiFagas";
 import { ErroApi, listarUnidades } from "@/lib/apiProvas";
 import { descricaoDaTurma, modeloDoLivro } from "@/lib/modeloFaga";
 import { MODELOS_FAGA } from "@/data/modelosFaga";
 import { normalizar } from "@/lib/busca";
-import { CONFIG_MODULOS_INGLES, faixaConcluida, LIMITES_FAGA, type Faga, type FaixaFaga, type Turma } from "@/types/faga";
+import { CONFIG_MODULOS_INGLES, DIAS_DA_SEMANA, faixaConcluida, LIMITES_FAGA, type Faga, type FaixaFaga, type Turma } from "@/types/faga";
 import type { Unidade } from "@/types/unidade";
 import { TurmaFaga } from "./TurmaFaga";
 import { useProfessor } from "./ProfessorLayout";
@@ -48,7 +51,11 @@ export function ProfessorFagaPage() {
   const rolagem = useRef(0);
   const origemTurma = useRef<string | null>(null);
   const [importando, definirImportando] = useState(false);
+  const [atualizando, definirAtualizando] = useState(false);
   const [aviso, definirAviso] = useState<string | null>(null);
+  const [pedido, definirPedido] = useState<PedidoDialogo | null>(null);
+  const [unidades, definirUnidades] = useState<Unidade[]>([]);
+  const { menu, noPonto, noBotao } = useMenuContexto();
 
   const tratar = useCallback(
     (falha: unknown, padrao: string) => {
@@ -75,6 +82,10 @@ export function ProfessorFagaPage() {
     void carregar();
   }, [carregar]);
 
+  useEffect(() => {
+    listarUnidades().then(definirUnidades).catch(() => definirUnidades([]));
+  }, []);
+
   const visiveis = useMemo(() => {
     const termo = normalizar(busca);
     return (fagas ?? []).filter((f) => !termo || normalizar(`${f.aluno} ${f.livro}`).includes(termo));
@@ -91,7 +102,7 @@ export function ProfessorFagaPage() {
     definirAberta({ id: f?.id ?? null, dados, original: JSON.stringify(dados) });
   }
 
-  const naLista = !importando && !turmaAberta && !aberta && fagas !== null;
+  const naLista = !importando && !atualizando && !turmaAberta && !aberta && fagas !== null;
   useLayoutEffect(() => {
     if (naLista) window.scrollTo(0, rolagem.current);
     else window.scrollTo(0, 0);
@@ -99,6 +110,21 @@ export function ProfessorFagaPage() {
   const guardarRolagem = () => {
     rolagem.current = window.scrollY;
   };
+
+  if (atualizando) {
+    return (
+      <AtualizarFaga
+        semUnidade={unidadeAtual === null}
+        tratar={tratar}
+        aoVoltar={() => definirAtualizando(false)}
+        aoConcluir={(mensagem) => {
+          definirAtualizando(false);
+          definirAviso(mensagem);
+          void carregar();
+        }}
+      />
+    );
+  }
 
   if (importando) {
     return (
@@ -159,9 +185,233 @@ export function ProfessorFagaPage() {
     );
   }
 
+  const abrirTurma = (t: Turma) => {
+    guardarRolagem();
+    definirTurmaAberta({ turma: t });
+  };
+  const abrirAvulsa = (f: Faga) => {
+    origemTurma.current = null;
+    guardarRolagem();
+    abrir(f);
+  };
+  const aposAcao = (mensagem: string) => async () => {
+    definirAviso(mensagem);
+    await carregar();
+  };
+  const unidadesDestino = async (atual: string) => (await listarUnidades()).filter((u) => u.id !== atual).map((u) => ({ valor: u.id, rotulo: u.nome }));
+
+  const itensTurma = (t: Turma): ItemMenu[] => [
+    { rotulo: "Abrir turma", icone: "seta-direita", aoEscolher: () => abrirTurma(t) },
+    {
+      rotulo: "Renomear",
+      icone: "lapis",
+      aoEscolher: () =>
+        definirPedido({
+          titulo: "Renomear turma",
+          campo: { rotulo: "Novo nome", valor: t.nome },
+          confirmar: "Renomear",
+          aoConfirmar: async (nome) => {
+            await salvarTurma(t.id, { nome, tipo: t.tipo, config: t.config, dias: t.dias, horario: t.horario, alunos: t.alunos });
+            await aposAcao("Turma renomeada.")();
+          },
+        }),
+    },
+    {
+      rotulo: "Mover para outra unidade",
+      icone: "seta-direita",
+      aoEscolher: async () => {
+        const itens = await unidadesDestino(t.unidade ?? "").catch(() => []);
+        if (!itens.length) return definirAviso("Não há outra unidade disponível.");
+        definirPedido({
+          titulo: `Mover «${t.nome}»`,
+          texto: "A turma e as FAGAs dos alunos vão juntas e deixam de aparecer nesta unidade.",
+          escolha: { rotulo: "Unidade de destino", itens },
+          confirmar: "Mover",
+          aoConfirmar: async (unidade) => {
+            await transferirTurma(t.id, unidade);
+            await aposAcao("Turma movida.")();
+          },
+        });
+      },
+    },
+    { rotulo: "Atualizar com planilha…", icone: "recomecar", separar: true, aoEscolher: () => { guardarRolagem(); definirAviso(null); definirAtualizando(true); } },
+    {
+      rotulo: "Apagar turma",
+      icone: "lixeira",
+      perigo: true,
+      separar: true,
+      aoEscolher: () =>
+        definirPedido({
+          titulo: `Apagar «${t.nome}»?`,
+          texto: "As FAGAs dos alunos não são apagadas: ficam na lista de alunos sem turma.",
+          confirmar: "Apagar turma",
+          perigo: true,
+          aoConfirmar: async () => {
+            await apagarTurma(t.id);
+            await aposAcao("Turma apagada. As FAGAs continuam em «Alunos sem turma».")();
+          },
+        }),
+    },
+  ];
+
+  const itensAvulsa = (f: Faga): ItemMenu[] => [
+    { rotulo: "Abrir FAGA", icone: "seta-direita", aoEscolher: () => abrirAvulsa(f) },
+    {
+      rotulo: "Renomear aluno",
+      icone: "lapis",
+      aoEscolher: () =>
+        definirPedido({
+          titulo: "Renomear aluno",
+          campo: { rotulo: "Nome do aluno", valor: f.aluno },
+          confirmar: "Renomear",
+          aoConfirmar: async (aluno) => {
+            await salvarFaga(f.id, { ...dadosDaFaga(f), aluno });
+            await aposAcao("Aluno renomeado.")();
+          },
+        }),
+    },
+    ...(turmas.some((t) => t.unidade === f.unidade)
+      ? [
+          {
+            rotulo: "Colocar numa turma",
+            icone: "pessoas" as const,
+            aoEscolher: () =>
+              definirPedido({
+                titulo: `Colocar ${f.aluno} numa turma`,
+                escolha: { rotulo: "Turma", itens: turmas.filter((t) => t.unidade === f.unidade).map((t) => ({ valor: t.id, rotulo: t.nome })) },
+                confirmar: "Colocar",
+                aoConfirmar: async (turmaId) => {
+                  const turma = turmas.find((t) => t.id === turmaId);
+                  if (!turma) return;
+                  const alunoId = novoId();
+                  await salvarTurma(turma.id, { nome: turma.nome, tipo: turma.tipo, config: turma.config, dias: turma.dias, horario: turma.horario, alunos: [...turma.alunos, { id: alunoId, nome: f.aluno, livro: f.livro }] });
+                  await salvarFaga(f.id, { ...dadosDaFaga(f), turmaId: turma.id, alunoId });
+                  await aposAcao(`${f.aluno} entrou em ${turma.nome}.`)();
+                },
+              }),
+          },
+        ]
+      : []),
+    {
+      rotulo: "Mover para outra unidade",
+      icone: "seta-direita",
+      aoEscolher: async () => {
+        const itens = await unidadesDestino(f.unidade).catch(() => []);
+        if (!itens.length) return definirAviso("Não há outra unidade disponível.");
+        definirPedido({
+          titulo: `Mover a FAGA de ${f.aluno}`,
+          escolha: { rotulo: "Unidade de destino", itens },
+          confirmar: "Mover",
+          aoConfirmar: async (unidade) => {
+            await transferirFaga(f.id, unidade);
+            await aposAcao("FAGA movida.")();
+          },
+        });
+      },
+    },
+    {
+      rotulo: "Apagar FAGA",
+      icone: "lixeira",
+      perigo: true,
+      separar: true,
+      aoEscolher: () =>
+        definirPedido({
+          titulo: `Apagar a FAGA de ${f.aluno}?`,
+          texto: "Isso apaga as aulas e as marcações dessa ficha. Não dá para desfazer.",
+          confirmar: "Apagar FAGA",
+          perigo: true,
+          aoConfirmar: async () => {
+            await apagarFaga(f.id);
+            await aposAcao("FAGA apagada.")();
+          },
+        }),
+    },
+  ];
+
+  const menuPlanilha: ItemMenu[] = [
+    { rotulo: "Importar planilha nova", icone: "planilha", aoEscolher: () => { guardarRolagem(); definirAviso(null); definirImportando(true); } },
+    { rotulo: "Atualizar turmas existentes", icone: "recomecar", aoEscolher: () => { guardarRolagem(); definirAviso(null); definirAtualizando(true); } },
+  ];
+
+  const ordemDia = (t: Turma) => Math.min(...t.dias.map((d) => (d + 6) % 7), 7);
+  const turmasOrdenadas = [...turmasVisiveis].sort((a, b) => ordemDia(a) - ordemDia(b) || a.horario.localeCompare(b.horario) || a.nome.localeCompare(b.nome, "pt-BR"));
+  const diasTexto = (t: Turma) => DIAS_DA_SEMANA.filter((d) => t.dias.includes(d.id)).map((d) => d.curto).join(" e ");
+
+  const renderTurmas = (listaT: Turma[]) => (
+    <ul className={estilos.linhas}>
+      {listaT.map((t) => {
+        const daTurma = (fagas ?? []).filter((f) => f.turmaId === t.id);
+        const atividades = daTurma.flatMap((f) => f.faixas.flatMap((x) => x.atividades));
+        const pct = atividades.length ? Math.round((atividades.filter((a) => a.feita).length / atividades.length) * 100) : 0;
+        const itens = itensTurma(t);
+        return (
+          <li key={t.id} className={estilos.linha} onContextMenu={noPonto(itens)}>
+            <button type="button" className={estilos.principal} onClick={() => abrirTurma(t)}>
+              <span className={estilos.nome}>
+                {t.nome}
+                {t.tipo === "speed" && <em className={estilos.selo}>Speed</em>}
+              </span>
+              <span className={estilos.detalhe}>
+                {diasTexto(t) || "Dias não definidos"}
+                {t.horario ? ` · ${t.horario}` : ""}
+              </span>
+              <span className={estilos.numero}>
+                {t.alunos.length} aluno(s)
+                <small>{daTurma.length} com FAGA</small>
+              </span>
+              <span className={estilos.avanco}>
+                <span className={estilos.progresso} aria-hidden="true">
+                  <span style={{ width: `${pct}%` }} />
+                </span>
+                <small>{pct}%</small>
+              </span>
+            </button>
+            <button type="button" className={estilos.mais} aria-label={`Ações da turma ${t.nome}`} aria-haspopup="menu" onClick={noBotao(itens)}>
+              <Icone nome="mais-opcoes" tamanho={18} />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  const renderAvulsas = (listaA: Faga[]) => (
+    <ul className={estilos.linhas}>
+      {listaA.map((f) => {
+        const { feitas, total } = resumo(f);
+        const pct = total ? Math.round((feitas / total) * 100) : 0;
+        const itens = itensAvulsa(f);
+        return (
+          <li key={f.id} className={estilos.linha} onContextMenu={noPonto(itens)}>
+            <button type="button" className={estilos.principal} onClick={() => abrirAvulsa(f)}>
+              <span className={estilos.nome}>{f.aluno}</span>
+              <span className={estilos.detalhe}>{f.livro || "Livro não informado"}</span>
+              <span className={estilos.numero}>
+                {f.faixas.length} aula(s)
+                <small>
+                  {feitas} de {total} atividades
+                </small>
+              </span>
+              <span className={estilos.avanco}>
+                <span className={estilos.progresso} aria-hidden="true">
+                  <span style={{ width: `${pct}%` }} />
+                </span>
+                <small>{pct}%</small>
+              </span>
+            </button>
+            <button type="button" className={estilos.mais} aria-label={`Ações da FAGA de ${f.aluno}`} aria-haspopup="menu" onClick={noBotao(itens)}>
+              <Icone nome="mais-opcoes" tamanho={18} />
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+  const nomeUnidade = (id: string) => unidades.find((u) => u.id === id)?.nome ?? id;
+  const idsUnidades = [...new Set([...unidades.map((u) => u.id), ...turmasOrdenadas.map((t) => t.unidade), ...avulsas.map((f) => f.unidade)])].filter(Boolean);
+
   return (
     <>
-      <CabecalhoPagina titulo="FAGA" texto="Ficha de acompanhamento de cada aluno de Inglês: o professor monta as aulas, marca o que o aluno concluiu e imprime." />
+      <CabecalhoPagina titulo="FAGA" texto="Fichas de acompanhamento dos alunos de Inglês." />
       {erro && (
         <p className={estilos.erro} role="alert">
           <Icone nome="alerta" tamanho={16} />
@@ -169,7 +419,7 @@ export function ProfessorFagaPage() {
         </p>
       )}
       {aviso && (
-        <p className={estilos.dica} role="status">
+        <p className={estilos.aviso} role="status">
           {aviso}
         </p>
       )}
@@ -178,79 +428,78 @@ export function ProfessorFagaPage() {
           <Icone nome="mais" tamanho={16} />
           Nova turma
         </button>
-        <button type="button" className={estilos.secundario} onClick={() => { guardarRolagem(); definirAviso(null); definirImportando(true); }}>
-          <Icone nome="planilha" tamanho={16} />
-          Importar da planilha
-        </button>
         <button type="button" className={estilos.secundario} onClick={() => abrir(null)}>
           <Icone nome="mais" tamanho={16} />
-          Nova FAGA avulsa
+          FAGA avulsa
+        </button>
+        <button type="button" className={estilos.secundario} onClick={noBotao(menuPlanilha)} aria-haspopup="menu">
+          <Icone nome="planilha" tamanho={16} />
+          Planilha
+          <Icone nome="seta-baixo" tamanho={14} />
         </button>
         <label className={estilos.busca}>
           <Icone nome="busca" tamanho={16} />
-          <input type="search" value={busca} onChange={(e) => definirBusca(e.target.value)} placeholder="Buscar aluno ou livro" aria-label="Buscar aluno ou livro" />
+          <input type="search" value={busca} onChange={(e) => definirBusca(e.target.value)} placeholder="Buscar aluno, turma ou livro" aria-label="Buscar aluno, turma ou livro" />
         </label>
       </div>
 
       {fagas === null ? (
         <p aria-live="polite">Carregando…</p>
-      ) : (
+      ) : unidadeAtual === null ? (
         <>
-          <h2 className={estilos.subtitulo}>Turmas ({turmasVisiveis.length})</h2>
-          {turmasVisiveis.length === 0 ? (
-            <p className={estilos.dica}>{turmas.length ? "Nenhuma turma com esse nome." : "Nenhuma turma ainda. Crie uma com «Nova turma»: dias, horário e os alunos que você digitar."}</p>
-          ) : (
-            <ul className={estilos.lista}>
-              {turmasVisiveis.map((t) => {
-                const daTurma = fagas.filter((f) => f.turmaId === t.id);
-                const atividades = daTurma.flatMap((f) => f.faixas.flatMap((x) => x.atividades));
-                const pct = atividades.length ? Math.round((atividades.filter((a) => a.feita).length / atividades.length) * 100) : 0;
-                return (
-                  <li key={t.id}>
-                    <button type="button" className={estilos.cartao} onClick={() => { guardarRolagem(); definirTurmaAberta({ turma: t }); }}>
-                      <strong>{t.nome}</strong>
-                      <span>{t.alunos.length} aluno(s){t.tipo === "speed" ? " · Speed" : ""}</span>
-                      <span>{descricaoDaTurma(t)}</span>
-                      <span className={estilos.progresso} aria-hidden="true">
-                        <span style={{ width: `${pct}%` }} />
-                      </span>
-                      <small>
-                        {daTurma.length} de {t.alunos.length} com FAGA · {pct}% concluído
-                      </small>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-
-          <h2 className={estilos.subtitulo}>Alunos sem turma ({avulsas.length})</h2>
-          {avulsas.length === 0 ? (
-            <p className={estilos.dica}>{fagas.length ? "Todos os alunos estão em turmas." : "Nenhuma FAGA avulsa. Use «Nova FAGA avulsa» para um aluno que não tem turma."}</p>
-          ) : (
-            <ul className={estilos.lista}>
-          {avulsas.map((f) => {
-            const { feitas, total } = resumo(f);
-            const pct = total ? Math.round((feitas / total) * 100) : 0;
+          <p className={estilos.dica}>Todas as unidades: cada unidade fica separada abaixo. Escolha uma unidade no alto da página para criar turmas ou atualizar com planilha.</p>
+          {idsUnidades.map((uid) => {
+            const ts = turmasOrdenadas.filter((t) => t.unidade === uid);
+            const as = avulsas.filter((f) => f.unidade === uid);
+            if (!ts.length && !as.length) return null;
             return (
-              <li key={f.id}>
-                <button type="button" className={estilos.cartao} onClick={() => { origemTurma.current = null; guardarRolagem(); abrir(f); }}>
-                  <strong>{f.aluno}</strong>
-                  <span>{f.livro || "Livro não informado"}</span>
-                  <span className={estilos.progresso} aria-hidden="true">
-                    <span style={{ width: `${pct}%` }} />
+              <details key={uid} className={estilos.unidade} open>
+                <summary>
+                  <strong>{nomeUnidade(uid)}</strong>
+                  <span>
+                    {ts.length} turma(s) · {ts.reduce((n, t) => n + t.alunos.length, 0) + as.length} aluno(s)
                   </span>
-                  <small>
-                    {f.faixas.length} aula(s) · {feitas} de {total} atividades ({pct}%)
-                  </small>
-                </button>
-              </li>
+                </summary>
+                {ts.length > 0 && (
+                  <>
+                    <h3 className={estilos.secaoMenor}>Turmas</h3>
+                    {renderTurmas(ts)}
+                  </>
+                )}
+                {as.length > 0 && (
+                  <>
+                    <h3 className={estilos.secaoMenor}>Alunos sem turma</h3>
+                    {renderAvulsas(as)}
+                  </>
+                )}
+              </details>
             );
           })}
-            </ul>
+          {turmasOrdenadas.length === 0 && avulsas.length === 0 && <p className={estilos.vazio}>Nada encontrado.</p>}
+        </>
+      ) : (
+        <>
+          <h2 className={estilos.secao}>
+            Turmas <span>{turmasVisiveis.length}</span>
+          </h2>
+          {turmasOrdenadas.length === 0 ? (
+            <p className={estilos.vazio}>{turmas.length ? "Nenhuma turma com esse nome." : "Nenhuma turma ainda. Use «Nova turma» ou «Planilha»."}</p>
+          ) : (
+            renderTurmas(turmasOrdenadas)
+          )}
+
+          <h2 className={estilos.secao}>
+            Alunos sem turma <span>{avulsas.length}</span>
+          </h2>
+          {avulsas.length === 0 ? (
+            <p className={estilos.vazio}>{fagas.length ? "Todos os alunos estão em turmas." : "Nenhuma FAGA avulsa."}</p>
+          ) : (
+            renderAvulsas(avulsas)
           )}
         </>
       )}
+      {menu}
+      {pedido && <DialogoRapido pedido={pedido} aoFechar={() => definirPedido(null)} />}
     </>
   );
 }
